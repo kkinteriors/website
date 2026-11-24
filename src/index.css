@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: #FAF8F5;
+    --color-taupe: #DCD3C5;
+    --color-walnut: #26201C;
+    --color-olive: #686F58;
+    --color-clay: #B46B4E;
+    --color-charcoal: #1F1B18;
+    --color-espresso: #26201C;
+    --color-brass: #A58D67;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #26201C;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FAF8F5;
+    color: #26201C;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #26201C;
+    color: #FAF8F5;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCD3C5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B46B4E;
+}
+
+/* Architectural Plaster & Grain Patterns */
+.bg-plaster {
+  background-color: #FAF8F5;
+  background-image: radial-gradient(rgba(38, 32, 28, 0.032) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-plaster-dark {
+  background-color: #1F1B18;
+  background-image: radial-gradient(rgba(250, 248, 245, 0.038) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* 3D Perspective Preservation */
+.perspective-entrance {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Realistic Architectural Door Shadow & Bevels */
+.door-shadow {
+  box-shadow: 
+    -12px 16px 40px rgba(0, 0, 0, 0.28),
+    -4px 4px 15px rgba(0, 0, 0, 0.16),
+    inset -1px 0 2px rgba(255, 255, 255, 0.15),
+    inset 2px 0 4px rgba(0, 0, 0, 0.4);
+}
+
+.door-frame-shadow {
+  box-shadow: 
+    inset 0 15px 35px rgba(0, 0, 0, 0.45),
+    inset 10px 0 25px rgba(0, 0, 0, 0.35),
+    inset -10px 0 25px rgba(0, 0, 0, 0.35),
+    0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.brass-handle-sheen {
+  background: linear-gradient(135deg, #C5AD88 0%, #A68B62 40%, #7A633F 75%, #A68B62 100%);
+  box-shadow: 
+    2px 4px 12px rgba(0, 0, 0, 0.35),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.45),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom subtle animations */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(4px); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2.5s ease-in-out infinite;
+}
+
+@keyframes lightWash {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.45; }
+}
+
+.animate-light-wash {
+  animation: lightWash 6s ease-in-out infinite;
+}

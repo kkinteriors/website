@@ -142,18 +142,24 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
           {/* Project Title & Metadata Header */}
           <div>
             <div className="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs text-[#686F58] uppercase font-sans tracking-wider mb-2.5">
-              <span className="flex items-center space-x-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#B46B4E]" />
-                <span>{project.location}</span>
-              </span>
-              <span className="flex items-center space-x-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#B46B4E]" />
-                <span>{project.completionDate || project.year}</span>
-              </span>
-              <span className="flex items-center space-x-1.5">
-                <Maximize2 className="w-3.5 h-3.5 text-[#B46B4E]" />
-                <span>{project.area}</span>
-              </span>
+              {project.location && (
+                <span className="flex items-center space-x-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#B46B4E]" />
+                  <span>{project.location}</span>
+                </span>
+              )}
+              {(project.completionDate || project.year) && (
+                <span className="flex items-center space-x-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#B46B4E]" />
+                  <span>{project.completionDate || project.year}</span>
+                </span>
+              )}
+              {project.area && (
+                <span className="flex items-center space-x-1.5">
+                  <Maximize2 className="w-3.5 h-3.5 text-[#B46B4E]" />
+                  <span>{project.area}</span>
+                </span>
+              )}
             </div>
 
             <h2 id="modal-project-title" className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#26201C] leading-tight">

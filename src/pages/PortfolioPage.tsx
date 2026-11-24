@@ -193,10 +193,12 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
                   {/* Project Details */}
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between text-[11px] font-sans text-[#686F58]">
-                      <span>{project.location}</span>
-                      {project.area && <span>{project.area}</span>}
-                    </div>
+                    {(project.location || project.area) && (
+                      <div className="flex items-center justify-between text-[11px] font-sans text-[#686F58]">
+                        <span>{project.location}</span>
+                        {project.area && <span>{project.area}</span>}
+                      </div>
+                    )}
 
                     <h3 className="font-serif text-2xl text-[#26201C] group-hover:text-[#B46B4E] transition-colors leading-snug">
                       {project.title}

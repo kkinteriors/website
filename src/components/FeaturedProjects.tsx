@@ -183,7 +183,9 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenProjec
                     </h3>
                     <ArrowUpRight className="w-4 h-4 text-[#686F58] group-hover:text-[#B46B4E] transition-colors" />
                   </div>
-                  <p className="text-xs text-[#26201C]/65 font-sans">{project.location}</p>
+                  {project.location && (
+                    <p className="text-xs text-[#26201C]/65 font-sans">{project.location}</p>
+                  )}
                 </article>
               ))}
             </div>
@@ -198,8 +200,8 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenProjec
                 className="group cursor-pointer space-y-5"
               >
                 <div className="flex items-center justify-between text-xs font-mono text-[#686F58] pb-2 border-b border-[#DCD3C5]">
-                  <span>PLATE 01 &bull; RESIDENCE MONOGRAPH</span>
-                  <span>{p1.location}</span>
+                  <span>PLATE 01 &bull; {p1.category.toUpperCase()} MONOGRAPH</span>
+                  <span>{p1.location || p1.year}</span>
                 </div>
 
                 <div className="relative h-[380px] sm:h-[520px] md:h-[620px] overflow-hidden bg-[#DCD3C5]/30 border border-[#26201C]/10 shadow-[0_12px_40px_rgba(38,32,28,0.06)] rounded-xs">
@@ -226,9 +228,11 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenProjec
                     </p>
                   </div>
                   <div className="md:col-span-5 md:text-right">
-                    <span className="text-xs uppercase tracking-wider font-sans text-[#686F58] block">
-                      Scope &bull; {p1.area}
-                    </span>
+                    {p1.area && (
+                      <span className="text-xs uppercase tracking-wider font-sans text-[#686F58] block">
+                        Scope &bull; {p1.area}
+                      </span>
+                    )}
                     <div className="mt-3 inline-flex items-center space-x-1.5 text-xs font-sans uppercase tracking-wider text-[#26201C] group-hover:text-[#B46B4E] transition-colors font-medium">
                       <span>View Monograph &amp; Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#B46B4E]" />
@@ -248,7 +252,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenProjec
                 >
                   <div className="flex items-center justify-between text-xs font-mono text-[#686F58] pb-2 border-b border-[#DCD3C5]">
                     <span>PLATE 02 &bull; {p2.category.toUpperCase()}</span>
-                    <span>{p2.location.split(',')[0]}</span>
+                    <span>{p2.location ? p2.location.split(',')[0] : p2.year}</span>
                   </div>
 
                   <div className="relative h-[420px] sm:h-[540px] overflow-hidden bg-[#DCD3C5]/30 border border-[#26201C]/10 rounded-xs shadow-xs">

@@ -51,11 +51,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onReturn
     }
   };
 
-  const handleFillDemo = () => {
-    setEmail('owner@kkinterior.co');
-    setPassword('studio2026');
-  };
-
   return (
     <div className="min-h-screen bg-[#161210] text-[#F5F1E9] flex flex-col justify-between p-6 sm:p-12 relative overflow-hidden font-sans">
       {/* Background Architectural Atmosphere */}
@@ -64,7 +59,13 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onReturn
       {/* Top Bar */}
       <div className="relative z-10 flex justify-between items-center max-w-6xl w-full mx-auto">
         <div className="flex items-center space-x-3">
-          <span className="font-serif text-2xl tracking-widest text-[#FAF8F5]">KK</span>
+          <div className="w-10 h-10 rounded-full bg-[#FAF8F5] p-0.5 border border-brass/60 flex items-center justify-center shrink-0">
+            <img
+              src="/assets/kk-logo.png"
+              alt="KK Interior Design Studio"
+              className="w-full h-full object-contain"
+            />
+          </div>
           <span className="text-brass/60">•</span>
           <span className="font-sans text-xs tracking-ultra uppercase text-cream/80">
             Studio Portal
@@ -177,22 +178,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onReturn
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
-
-          {/* Quick Demo Fill Option for Testing */}
-          {!isConfigured && (
-            <div className="mt-6 pt-5 border-t border-[#3C3026] text-center">
-              <p className="text-[11px] text-taupe mb-2">
-                Testing without Supabase keys yet?
-              </p>
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="text-xs text-brass hover:underline font-sans tracking-wide"
-              >
-                Auto-fill Demo Credentials
-              </button>
-            </div>
-          )}
         </div>
       </div>
 

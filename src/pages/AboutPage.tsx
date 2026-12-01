@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MapPin, Phone, Mail } from 'lucide-react';
 import type { SiteSettings } from '../types';
 
 interface AboutPageProps {
@@ -11,227 +11,263 @@ interface AboutPageProps {
 export const AboutPage: React.FC<AboutPageProps> = ({
   onOpenEnquiry,
   onNavigate,
+  settings,
 }) => {
-  const hallmarks = [
+  const practicePillars = [
     {
       number: '01',
-      title: 'Spatial Choreography',
-      subtitle: 'Circulation & Proportions',
+      title: 'Thoughtful Spatial Planning',
+      subtitle: 'Distinct Approach & Design',
       description:
-        'We design from the inside out. Rooms are sculpted around human circulation, daylight alignment, and natural transitions between collective living and private retreats.',
-      highlight: 'Daylight orientation and acoustic calm',
+        'Known for a thoughtful, client-centered approach to designing, furnishing, and executing residential and commercial environments shaped around everyday use.',
     },
     {
       number: '02',
-      title: 'Honest Materiality',
-      subtitle: 'Raw Stone & Natural Woods',
+      title: 'Versatile Studio Team',
+      subtitle: 'Coordinated Specialists',
       description:
-        'Our palette is grounded in authentic, earth-born materials: vein-cut travertine, quarter-sawn European white oak, breathable mineral lime plaster, and textural Belgian linens that patina gracefully with time.',
-      highlight: 'Subtle textures with zero artificial veneers',
+        'Our collaborative team brings together Interior Designers, 3D Visualizers, Contractors, Vendors, Project Managers, and Site Supervisors under unified leadership.',
     },
     {
       number: '03',
-      title: 'Artisan Joinery',
-      subtitle: 'Millimeter Precision Millwork',
+      title: '10+ Years of Practice',
+      subtitle: '100+ Completed Projects',
       description:
-        'Every door, wall cladding panel, concealed wardrobe, and floating credenza is custom-engineered and handcrafted by master artisans to exacting tolerances.',
-      highlight: 'Integrated architectural hardware & hidden storage',
+        'Over the past decade, KK Interior Design Studio has completed more than 100 residential homes, bungalows, luxury salons, cafes, and corporate offices across Maharashtra.',
     },
     {
       number: '04',
-      title: 'Enduring Restraint',
-      subtitle: 'Timeless Architectural Calm',
+      title: 'End-to-End Accountability',
+      subtitle: 'Drawings Through Execution',
       description:
-        'We reject fleeting commercial trends and artificial ornamentation. Our spaces possess a serene stillness, allowing the architecture and daily life of the inhabitants to take center stage.',
-      highlight: 'Timeless compositions designed to endure decades',
+        'Whether engaged for technical architectural drawings, site supervision, or full turnkey delivery, we stay accountable to design clarity and execution standards.',
     },
   ];
 
-  const studioPrinciples = [
-    {
-      title: 'Client Privacy & Confidentiality',
-      desc: 'All private residential floorplans, client identities, and site locations remain strictly confidential.',
-    },
-    {
-      title: 'Transparent Project Accounting',
-      desc: 'Detailed itemized bills of quantities, certified material invoices, and transparent site contractor coordination.',
-    },
-    {
-      title: 'Turnkey Architectural Rigour',
-      desc: 'We oversee every milestone from initial demolition to white-glove art installation and final handover.',
-    },
-    {
-      title: 'Artisan & Craft Preservation',
-      desc: 'We collaborate with heritage stonemasons, master joiners, and bronze smiths to create one-of-a-kind bespoke details.',
-    },
-  ];
+  const studioAddress =
+    settings?.address ||
+    '15, 2nd Floor, SK Open Mall, Near BYK Signal, College Road, Nashik, Maharashtra';
+  const studioPhone = settings?.phone || '+91 97655 28013';
+  const studioEmail =
+    settings?.email && settings.email !== 'inquiries@kkinterior.co'
+      ? settings.email
+      : 'kkinteriordesign37@gmail.com';
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 bg-[#FAF8F5] text-[#26201C] min-h-screen">
-      {/* Background Subtle Plaster Texture */}
-      <div className="absolute inset-0 bg-plaster opacity-60 pointer-events-none" />
+    <div className="pt-28 sm:pt-32 pb-24 bg-[#F5F1E9] text-[#29231F] min-h-screen relative">
+      <div className="absolute inset-0 bg-plaster opacity-50 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Page Breadcrumb / Eyebrow */}
-        <div className="flex items-center space-x-2.5 text-xs tracking-[0.24em] uppercase font-sans text-[#686F58] mb-6 pb-4 border-b border-[#DCD3C5]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B46B4E]" />
-          <span>Atelier Overview &bull; Studio Philosophy</span>
+      <div className="relative w-full px-6 sm:px-12 lg:px-20 xl:px-24">
+        {/* Eyebrow */}
+        <div className="flex items-center space-x-2.5 text-xs tracking-[0.22em] uppercase font-sans text-[#72563F] mb-8 pb-4 border-b border-[#E8DFD1] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#72563F]" />
+          <span>About KK Interior Design Studio &bull; Nashik, Maharashtra</span>
         </div>
 
-        {/* Hero Headline & Intro */}
-        <div className="max-w-4xl space-y-6 mb-14 sm:mb-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#26201C] leading-[1.12] tracking-tight">
-            We believe an interior should not merely impress the eye, but bring enduring calm to daily living.
-          </h1>
-          <p className="font-sans text-base sm:text-lg text-[#26201C]/80 font-light leading-relaxed max-w-3xl">
-            KK Interiors &amp; Designs is a bespoke interior architecture and design atelier. We synthesize quiet luxury, tactile material honesty, and architectural precision to create deeply personal residential environments.
-          </p>
-        </div>
+        {/* Balanced Editorial Hero Spread (Replaces oversized full-width image) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20 pb-16 border-b border-[#E8DFD1]">
+          <div className="lg:col-span-7 space-y-5">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#29231F] leading-[1.1] tracking-tight">
+              Designing meaningful residential and commercial environments for over a decade.
+            </h1>
 
-        {/* Large Editorial Photography Spread (Reference 2 style) */}
-        <div className="relative mb-24 overflow-hidden rounded-sm border border-[#26201C]/10 shadow-[0_16px_50px_rgba(38,32,28,0.08)] bg-[#DCD3C5]/30">
-          <img
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85"
-            alt="Warm architectural living pavilion with linen sofa, natural oak slats, and honed travertine floors"
-            className="w-full h-[400px] sm:h-[580px] lg:h-[680px] object-cover object-center filter brightness-[0.98] contrast-[1.02]"
-          />
-          <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 bg-[#FAF8F5]/92 backdrop-blur-xs px-4 py-2 border border-[#26201C]/10 text-xs font-sans tracking-widest uppercase text-[#26201C]">
-            Private Living Pavilion &bull; Honed Travertine &amp; Natural Light
-          </div>
-        </div>
+            <p className="font-sans text-sm sm:text-base text-[#29231F]/80 font-light leading-relaxed max-w-2xl">
+              KK Interior Design Studio is an established interior design practice based in Nashik District, recognized for its thoughtful approach to designing, furnishing, and executing residential and commercial spaces.
+            </p>
 
-        {/* Studio Architectural Manifesto: Two-Column Diptych */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-24 pb-20 border-b border-[#DCD3C5]">
-          <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#B46B4E] font-medium block">
-              Architectural Manifesto
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#26201C] leading-snug">
-              Quiet Luxury is not about excess. It is the art of restraint.
-            </h2>
-            <div className="pt-4 flex items-center space-x-3 text-xs tracking-wider uppercase font-sans text-[#686F58]">
-              <span className="w-8 h-px bg-[#B46B4E]" />
-              <span>Founded on craftsmanship</span>
+            <p className="font-sans text-sm text-[#29231F]/75 font-light leading-relaxed max-w-2xl">
+              With a collaborative team spanning interior designers, 3D visualizers, contractors, vendors, project managers, and supervisors, KK ID has completed more than 100 successful projects over the last 10 years.
+            </p>
+
+            <div className="pt-2 flex flex-wrap gap-6 text-xs font-mono text-[#72563F]">
+              <div>
+                <span className="text-2xl font-serif font-light text-[#29231F] block">10+</span>
+                <span>Years of Practice</span>
+              </div>
+              <div className="w-px bg-[#E8DFD1]" />
+              <div>
+                <span className="text-2xl font-serif font-light text-[#29231F] block">100+</span>
+                <span>Completed Projects</span>
+              </div>
+              <div className="w-px bg-[#E8DFD1]" />
+              <div>
+                <span className="text-2xl font-serif font-light text-[#29231F] block">5 + 8</span>
+                <span>Featured Profile Works</span>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6 text-[#26201C]/80 font-sans font-light text-base leading-relaxed">
-            <p>
-              In a world crowded with disposable decor trends and fast aesthetics, KK Interiors &amp; Designs approaches interior architecture as a lasting investment in how our clients experience everyday life.
-            </p>
-            <p>
-              We start by understanding the choreography of the home: the way morning sunlight falls across the breakfast table, how acoustic privacy is protected in the master suite, and how bespoke millwork conceals modern technology without sacrificing warmth.
-            </p>
-            <p>
-              Our commissions encompass everything from full structural space re-engineering and interior architecture to bespoke artisan joinery, custom monumental doors, and turnkey execution.
-            </p>
+          <div className="lg:col-span-5">
+            <div className="bg-white border border-[#29231F]/80 p-3 rounded-[2px]">
+              <div className="bg-[#FAF8F5] p-2 border border-[#E8DFD1]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#ECE6DA]">
+                  <img
+                    src="/assets/projects/lw-salon-06-wash-bay-wide.jpg"
+                    alt="Lookwell Salon execution detailing by KK Interior Design Studio"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <p className="pt-2.5 px-1 text-[11px] font-sans text-[#72563F] flex justify-between">
+                <span>Lookwell Salon — Kalyan, Thane</span>
+                <span className="font-mono text-[#A68B62]">Turnkey Commercial</span>
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* The 4 Architectural Hallmarks (Reference 2 Numbered Grid) */}
-        <div className="mb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-[#DCD3C5]">
+        {/* Studio Leadership & Authentic Founder Photograph (from Official Profile Page 43 & 73) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20 pb-16 border-b border-[#E8DFD1]">
+          <div className="lg:col-span-4">
+            <div className="bg-white border border-[#29231F]/80 p-3 rounded-[2px] max-w-sm">
+              <div className="bg-[#FAF8F5] p-2 border border-[#E8DFD1]">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#ECE6DA]">
+                  <img
+                    src="/assets/extracted_pdf/page_43_img_01.jpg"
+                    alt="Founders and Interior Designers Koyal Garud and Kunal Garud at Lookwell Salon"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <p className="pt-2.5 px-1 text-[11px] font-sans text-[#72563F] text-center">
+                Koyal Garud &amp; Kunal Garud &bull; Interior Designers
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-5">
+            <span className="text-xs uppercase tracking-[0.22em] font-sans text-[#72563F] font-semibold block">
+              Leadership &amp; Designers
+            </span>
+
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]">
+              Koyal Garud &amp; Kunal Garud
+            </h2>
+
+            <div className="space-y-4 text-sm sm:text-base text-[#29231F]/80 font-sans font-light leading-relaxed">
+              <p>
+                Led by interior designers Koyal Garud and Kunal Garud, KK Interior Design Studio works closely with families, business owners, and commercial organizations to create functional, welcoming environments across Nashik, Kalyan, Thane, and Mumbai.
+              </p>
+              <p>
+                Our multidisciplinary studio structure brings interior designers, 3D visualizers, trusted contractors, vendors, project managers, and site supervisors onto one coordinated platform—allowing projects to transition smoothly from 2D concept layouts to site execution.
+              </p>
+            </div>
+
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans text-[#29231F]/80 border-t border-[#E8DFD1]">
+              <div className="flex items-start space-x-2">
+                <MapPin className="w-4 h-4 text-[#A68B62] shrink-0 mt-0.5" />
+                <span>{studioAddress}</span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center space-x-2">
+                  <Phone className="w-4 h-4 text-[#A68B62] shrink-0" />
+                  <a href={`tel:${studioPhone.replace(/\s+/g, '')}`} className="hover:text-[#72563F]">
+                    {studioPhone}
+                  </a>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Mail className="w-4 h-4 text-[#A68B62] shrink-0" />
+                  <a href={`mailto:${studioEmail}`} className="hover:text-[#72563F]">
+                    {studioEmail}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Practice Pillars */}
+        <div className="mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-[#E8DFD1]">
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium block mb-2">
-                Core Tenets &bull; 01 — 04
+              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#72563F] font-semibold block mb-1.5">
+                Core Capabilities
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#26201C]">
-                The Pillars of Our Design Practice
+              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]">
+                How Our Team Works
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#686F58] mt-2 sm:mt-0">
-              KK / ATELIER / STANDARDS
+            <span className="text-xs font-mono text-[#A68B62] mt-2 sm:mt-0">
+              STUDIO OVERVIEW
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {hallmarks.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {practicePillars.map((item) => (
               <div
                 key={item.number}
-                className="bg-white/70 border border-[#DCD3C5] p-8 sm:p-10 hover:border-[#B46B4E] transition-all duration-300 rounded-xs shadow-xs space-y-4 group"
+                className="bg-white border border-[#E8DFD1] p-7 rounded-xs space-y-3"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-[#DCD3C5]/60">
-                  <span className="font-mono text-2xl font-light text-[#B46B4E]">
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#E8DFD1]">
+                  <span className="font-mono text-xl font-light text-[#72563F]">
                     {item.number}
                   </span>
-                  <span className="text-[10px] tracking-widest uppercase font-sans text-[#686F58]">
+                  <span className="text-[10px] tracking-widest uppercase font-sans text-[#A68B62] font-semibold">
                     {item.subtitle}
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl text-[#26201C] group-hover:text-[#B46B4E] transition-colors">
-                  {item.title}
-                </h3>
+                <h3 className="font-serif text-xl text-[#29231F]">{item.title}</h3>
 
-                <p className="text-xs sm:text-sm text-[#26201C]/75 font-sans font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#29231F]/75 font-sans font-light leading-relaxed">
                   {item.description}
                 </p>
-
-                <div className="pt-2 flex items-center space-x-2 text-[11px] font-sans font-medium text-[#686F58]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B46B4E]" />
-                  <span>{item.highlight}</span>
-                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Studio Commitments & Values */}
-        <div className="mb-24 p-8 sm:p-12 bg-[#F4EFE6] border border-[#DCD3C5] rounded-xs">
-          <div className="max-w-3xl mb-10">
-            <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium block mb-2">
-              Studio Principles
-            </span>
-            <h2 className="font-serif text-3xl text-[#26201C] font-light">
-              How We Protect Your Vision &amp; Commission
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {studioPrinciples.map((item, idx) => (
-              <div key={idx} className="space-y-2">
-                <div className="flex items-center space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#B46B4E] shrink-0" />
-                  <h4 className="font-serif text-lg text-[#26201C]">{item.title}</h4>
-                </div>
-                <p className="text-xs sm:text-sm text-[#26201C]/70 font-sans font-light leading-relaxed pl-6.5">
-                  {item.desc}
-                </p>
+        {/* Verified Team Disciplines Strip */}
+        <div className="mb-16 p-7 sm:p-10 bg-white border border-[#E8DFD1] rounded-xs">
+          <h3 className="font-serif text-2xl text-[#29231F] font-light mb-5">
+            In-House &amp; Execution Specialists
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm font-sans text-[#29231F]/80">
+            {[
+              'Interior Designers & Concept Planners',
+              '3D Visualizers & Working Drawing Drafters',
+              'Site Supervisors & Project Managers',
+              'Master Carpenters & Joinery Vendors',
+              'Civil, Electrical & Plumbing Contractors',
+              'Material Sourcing & Finish Coordination',
+            ].map((role, idx) => (
+              <div key={idx} className="flex items-center space-x-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#72563F] shrink-0" />
+                <span>{role}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Call to Action Banner */}
-        <div className="relative overflow-hidden bg-[#1F1B18] text-[#FAF8F5] p-10 sm:p-14 rounded-xs border border-[#FAF8F5]/10 shadow-lg text-center space-y-6">
-          <span className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.22em] font-sans text-[#BAA27E] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#B46B4E]" />
-            <span>Start a Dialogue</span>
+        {/* Compact Call to Action Banner */}
+        <div className="bg-[#29231F] text-[#F5F1E9] p-10 sm:p-14 rounded-xs border border-[#72563F]/30 text-center space-y-5">
+          <span className="inline-block text-xs uppercase tracking-[0.22em] font-sans text-[#A68B62] font-semibold">
+            Consult With Our Team
           </span>
 
-          <h3 className="font-serif text-3xl sm:text-4xl font-light text-white max-w-2xl mx-auto leading-snug">
-            Ready to design a home shaped around the way you live?
+          <h3 className="font-serif text-3xl sm:text-4xl font-light text-[#F5F1E9] max-w-2xl mx-auto leading-snug">
+            Discuss your upcoming residential or commercial project.
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#FAF8F5]/70 font-sans font-light max-w-xl mx-auto leading-relaxed">
-            Schedule an initial discovery conversation with our atelier team to discuss your property, design vision, and architectural possibilities.
+          <p className="text-xs sm:text-sm text-[#F5F1E9]/75 font-sans font-light max-w-xl mx-auto leading-relaxed">
+            Reach out to Koyal Garud and Kunal Garud at our College Road studio in Nashik to arrange an initial consultation.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => onOpenEnquiry('About Studio Consultation')}
-              className="px-8 py-3.5 bg-[#B46B4E] hover:bg-white text-white hover:text-[#1F1B18] text-xs uppercase tracking-widest font-sans font-medium transition-all duration-300 rounded-xs shadow-xs flex items-center space-x-2"
+              className="px-8 py-3.5 bg-[#72563F] hover:bg-[#A68B62] text-[#F5F1E9] text-xs uppercase tracking-widest font-sans font-semibold transition-colors rounded-xs flex items-center space-x-2"
             >
-              <span>Schedule Discovery Session</span>
+              <span>Book Consultation</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/portfolio')}
-              className="px-7 py-3.5 border border-[#FAF8F5]/25 hover:border-white text-white text-xs uppercase tracking-wider font-sans font-medium transition-colors"
+              className="px-7 py-3.5 border border-[#F5F1E9]/25 hover:border-[#F5F1E9] text-[#F5F1E9] text-xs uppercase tracking-wider font-sans font-medium transition-colors"
             >
-              Explore Portfolio
+              View Portfolio
             </button>
           </div>
         </div>

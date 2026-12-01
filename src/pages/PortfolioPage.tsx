@@ -1,265 +1,285 @@
-import React, { useState, useEffect } from 'react';
-import { getPublishedProjects } from '../services/projectsService';
+import React, { useState, useMemo } from 'react';
 import type { Project, SiteSettings } from '../types';
-import { ArrowUpRight, Sparkles, Filter } from 'lucide-react';
+import { ThreeCircularGalleryPrototype } from '../components/ThreeCircularGalleryPrototype';
+import {
+  ArrowUpRight,
+  MapPin,
+  Maximize2,
+  Eye,
+  Building,
+  Home as HomeIcon,
+  FileText,
+  AlertTriangle,
+} from 'lucide-react';
 
 interface PortfolioPageProps {
   onOpenProject: (project: Project) => void;
   onOpenEnquiry: (prefillType?: string) => void;
   onNavigate: (path: string) => void;
   settings?: SiteSettings;
+  projects?: Project[];
+  isLoading?: boolean;
+  loadError?: string | null;
 }
 
 export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   onOpenProject,
   onOpenEnquiry,
   onNavigate,
+  projects: propProjects,
+  isLoading = false,
+  loadError = null,
 }) => {
-  const [projectsList, setProjectsList] = useState<Project[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [selectedFilter, setSelectedFilter] = useState<'All' | 'Residential' | 'Commercial'>('All');
 
-  useEffect(() => {
-    let isMounted = true;
-    const fetchProjects = async () => {
-      try {
-        const liveProjects = await getPublishedProjects();
-        if (isMounted) {
-          setProjectsList(liveProjects || []);
-          setIsLoading(false);
-        }
-      } catch (err) {
-        console.warn('Could not load live projects:', err);
-        if (isMounted) {
-          setProjectsList([]);
-          setIsLoading(false);
-        }
-      }
-    };
+  const allProjects = useMemo(() => {
+    return propProjects ?? [];
+  }, [propProjects]);
 
-    fetchProjects();
+  const filteredProjects = useMemo(() => {
+    if (selectedFilter === 'All') return allProjects;
+    return allProjects.filter((p) => p.category === selectedFilter);
+  }, [allProjects, selectedFilter]);
 
-    const handleUpdated = () => {
-      fetchProjects();
-    };
+  const residentialCount = useMemo(
+    () => allProjects.filter((p) => p.category === 'Residential').length,
+    [allProjects]
+  );
 
-    window.addEventListener('kk_projects_updated', handleUpdated);
-    return () => {
-      isMounted = false;
-      window.removeEventListener('kk_projects_updated', handleUpdated);
-    };
-  }, []);
-
-  const categories = ['All', 'Residential', 'Living & Dining', 'Penthouse', 'Commercial', 'Bespoke'];
-
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? projectsList
-      : projectsList.filter((p) => p.category === selectedCategory);
+  const commercialCount = useMemo(
+    () => allProjects.filter((p) => p.category === 'Commercial').length,
+    [allProjects]
+  );
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 bg-[#FAF8F5] text-[#26201C] min-h-screen">
-      {/* Background Plaster Texture */}
-      <div className="absolute inset-0 bg-plaster opacity-60 pointer-events-none" />
+    <div className="pt-[72px] sm:pt-[76px] pb-24 bg-[#F5F1E9] text-[#29231F] min-h-screen relative">
+      {/* Subtle Plaster Texture */}
+      <div className="absolute inset-0 bg-plaster opacity-50 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Page Header */}
-        <div className="flex items-center space-x-2.5 text-xs tracking-[0.24em] uppercase font-sans text-[#686F58] mb-6 pb-4 border-b border-[#DCD3C5]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B46B4E]" />
-          <span>Curated Works &bull; Architectural Archives</span>
+      {loadError && (
+        <div className="relative z-20 max-w-4xl mx-auto px-6 pt-8">
+          <div className="p-4 bg-red-50 border border-red-200 text-red-900 text-xs font-sans flex items-center gap-2.5 rounded-xs">
+            <AlertTriangle className="w-4 h-4 text-red-700 shrink-0" />
+            <span>{loadError}</span>
+          </div>
         </div>
+      )}
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#DCD3C5]">
-          <div className="max-w-3xl space-y-4">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#26201C] leading-[1.12] tracking-tight">
-              Selected Works &amp; Monographs
-            </h1>
-            <p className="font-sans text-base sm:text-lg text-[#26201C]/80 font-light leading-relaxed">
-              Explore our curation of private residences, living pavilions, and bespoke joinery commissions.
+      {isLoading && allProjects.length === 0 ? (
+        <section className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 py-24 text-center">
+          <p className="font-serif text-xl text-[#29231F]/80">
+            Loading live portfolio commissions from KK Interiors archive...
+          </p>
+        </section>
+      ) : (
+        <>
+          {/* 1. IMMERSIVE 3D CURVED ARCHITECTURAL EXHIBITION */}
+          <ThreeCircularGalleryPrototype
+            projects={allProjects}
+            onOpenProject={onOpenProject}
+            title="Circular Museum Rotunda Exhibition"
+            subtitle="Curved museum promenade displaying authentic residential and commercial spaces on sculpted gallery walls."
+            sectionNumber="01"
+            totalPortfolioCount={allProjects.length}
+          />
+        </>
+      )}
+
+      {/* 2. COMPLETE 13-COMMISSION ARCHITECTURAL ARCHIVE */}
+      <section id="full-archive" className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 mt-16 sm:mt-24">
+        <div className="border-b border-[#E8DFD1] pb-6 mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center space-x-2 text-xs tracking-[0.22em] uppercase font-sans text-[#72563F] font-semibold">
+              <span className="w-6 h-px bg-[#72563F]" />
+              <span>Section 02 &bull; Complete Studio Archive ({allProjects.length} Official Commissions)</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#29231F] leading-tight">
+              Residential &amp; Commercial Portfolio
+            </h2>
+            <p className="text-xs sm:text-sm font-sans text-[#29231F]/70 font-light max-w-2xl">
+              Every project from the KK Interior Design Studio company profile, organized clearly across {residentialCount} residential and {commercialCount} commercial commissions.
             </p>
           </div>
 
-          <div className="text-right hidden sm:block">
-            <span className="font-mono text-xs text-[#686F58]">
-              ARCHIVE &bull; {filteredProjects.length} {filteredProjects.length === 1 ? 'COMMISSION' : 'COMMISSIONS'}
-            </span>
-          </div>
-        </div>
-
-        {/* Category Filter Pills (Decora & Studio Arc minimal styling) */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-16 pb-4 border-b border-[#DCD3C5]/70">
-          <div className="flex items-center space-x-2 text-xs uppercase tracking-wider font-sans text-[#686F58] mr-2">
-            <Filter className="w-3.5 h-3.5 text-[#B46B4E]" />
-            <span>Category:</span>
-          </div>
-          {categories.map((cat) => (
+          {/* Discipline Tabs */}
+          <div className="flex flex-wrap items-center bg-[#FAF8F5] p-1 rounded-xs border border-[#E8DFD1] shrink-0 self-start lg:self-end">
             <button
-              key={cat}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 text-xs uppercase tracking-wider font-sans transition-all duration-300 rounded-xs border ${
-                selectedCategory === cat
-                  ? 'bg-[#26201C] text-[#FAF8F5] border-[#26201C] shadow-xs'
-                  : 'bg-white/60 text-[#26201C]/70 border-[#DCD3C5] hover:border-[#B46B4E] hover:text-[#26201C]'
+              onClick={() => setSelectedFilter('All')}
+              className={`px-3.5 py-1.5 text-xs font-sans uppercase tracking-wider rounded-xs transition-all flex items-center space-x-1.5 ${
+                selectedFilter === 'All'
+                  ? 'bg-[#72563F] text-[#F5F1E9] font-semibold'
+                  : 'text-[#29231F]/75 hover:text-[#29231F]'
               }`}
             >
-              {cat}
+              <span>All Commissions</span>
+              <span className="font-mono text-[10px] opacity-80">({allProjects.length})</span>
             </button>
-          ))}
+
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('Residential')}
+              className={`px-3.5 py-1.5 text-xs font-sans uppercase tracking-wider rounded-xs transition-all flex items-center space-x-1.5 ${
+                selectedFilter === 'Residential'
+                  ? 'bg-[#72563F] text-[#F5F1E9] font-semibold'
+                  : 'text-[#29231F]/75 hover:text-[#29231F]'
+              }`}
+            >
+              <HomeIcon className="w-3.5 h-3.5" />
+              <span>Residential</span>
+              <span className="font-mono text-[10px] opacity-80">({residentialCount})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('Commercial')}
+              className={`px-3.5 py-1.5 text-xs font-sans uppercase tracking-wider rounded-xs transition-all flex items-center space-x-1.5 ${
+                selectedFilter === 'Commercial'
+                  ? 'bg-[#72563F] text-[#F5F1E9] font-semibold'
+                  : 'text-[#29231F]/75 hover:text-[#29231F]'
+              }`}
+            >
+              <Building className="w-3.5 h-3.5" />
+              <span>Commercial</span>
+              <span className="font-mono text-[10px] opacity-80">({commercialCount})</span>
+            </button>
+          </div>
         </div>
 
-        {/* Loading State */}
-        {isLoading && (
-          <div className="py-20 text-center space-y-4">
-            <div className="w-8 h-8 border-2 border-[#B46B4E] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs uppercase tracking-widest font-sans text-[#686F58]">
-              Loading studio archives...
-            </p>
-          </div>
-        )}
+        {/* Architectural Museum Frames Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project, idx) => {
+            const isArchival = project.isArchivalRecord || project.id === 'project-gp-infra';
 
-        {/* Empty State / Commissions in Preparation */}
-        {!isLoading && filteredProjects.length === 0 && (
-          <div className="my-10 py-16 px-6 sm:px-14 border border-[#DCD3C5] bg-white/70 text-center max-w-3xl mx-auto space-y-6 shadow-xs rounded-xs">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#DCD3C5] text-[#B46B4E] mx-auto bg-[#FAF8F5]">
-              <span className="font-serif italic text-lg">&sect;</span>
-            </div>
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium">
-                Atelier Archives &bull; Selected Works
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#26201C] font-normal">
-                {selectedCategory === 'All'
-                  ? 'Commissions in Preparation'
-                  : `No ${selectedCategory} Projects Catalogued Yet`}
-              </h3>
-            </div>
-            <p className="font-sans text-xs sm:text-sm text-[#26201C]/75 font-light leading-relaxed max-w-xl mx-auto">
-              {selectedCategory === 'All'
-                ? 'Our portfolio of private residential and commercial environments is currently being catalogued. Prospective clients are invited to review architectural dossiers, physical material boards, and joinery details during an atelier consultation.'
-                : `Currently, no commissions are published under the ${selectedCategory} category. Please view all works or schedule an atelier discovery to discuss a tailored commission.`}
-            </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry('Portfolio Archive Consultation')}
-                className="inline-block px-7 py-3 bg-[#26201C] text-[#FAF8F5] text-xs uppercase tracking-widest font-sans hover:bg-[#B46B4E] transition-all duration-300 rounded-xs shadow-xs"
-              >
-                Request Studio Consultation
-              </button>
-              {selectedCategory !== 'All' && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('All')}
-                  className="px-6 py-3 border border-[#DCD3C5] text-xs uppercase tracking-wider font-sans text-[#26201C] hover:border-[#26201C] transition-colors"
+            if (isArchival) {
+              // Honest studio ledger presentation for GP Infra — never displays an empty or fake photo frame
+              return (
+                <article
+                  key={project.id}
+                  onClick={() => onOpenProject(project)}
+                  className="bg-[#FAF8F5] border border-[#A68B62]/60 p-6 rounded-[2px] hover:border-[#72563F] transition-colors cursor-pointer flex flex-col justify-between space-y-5"
                 >
-                  View All Projects
-                </button>
-              )}
-            </div>
-            <p className="text-[11px] font-sans text-[#26201C]/50 pt-2">
-              Private project viewings and architectural dossiers available by appointment upon consultation.
-            </p>
-          </div>
-        )}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD1]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#72563F] font-semibold">
+                        Archive Entry {(idx + 1).toString().padStart(2, '0')} &bull; {project.category}
+                      </span>
+                      <span className="px-2 py-0.5 bg-[#72563F]/10 text-[#72563F] border border-[#72563F]/25 text-[10px] font-mono uppercase tracking-wider">
+                        Photography Pending
+                      </span>
+                    </div>
 
-        {/* Grid of Projects */}
-        {!isLoading && filteredProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 mb-24">
-            {filteredProjects.map((project, idx) => (
+                    <div className="p-4 bg-white border border-[#E8DFD1] space-y-2">
+                      <div className="flex items-center space-x-2 text-xs font-mono text-[#A68B62] uppercase tracking-wider">
+                        <FileText className="w-4 h-4 shrink-0" />
+                        <span>Official Studio Profile Commission</span>
+                      </div>
+                      <h3 className="font-serif text-2xl text-[#29231F] font-normal">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-[#72563F] font-sans">
+                        {project.location}
+                      </p>
+                    </div>
+
+                    <p className="text-xs text-[#29231F]/80 font-sans font-light leading-relaxed">
+                      {project.missingInformationNote ||
+                        'Listed in the KK Interior Design Studio company profile (Pages 5 & 43). Detailed project photography and location specifications require studio confirmation.'}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#E8DFD1] flex items-center justify-between text-xs font-sans text-[#72563F] font-semibold">
+                    <span>View Archival Record</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#A68B62]" />
+                  </div>
+                </article>
+              );
+            }
+
+            return (
               <article
                 key={project.id}
                 onClick={() => onOpenProject(project)}
-                className="group cursor-pointer bg-white/70 border border-[#DCD3C5] hover:border-[#B46B4E] transition-all duration-500 rounded-xs shadow-xs flex flex-col justify-between overflow-hidden"
+                className="bg-white border border-[#29231F]/80 p-3 rounded-[2px] hover:border-[#72563F] transition-colors cursor-pointer group flex flex-col justify-between"
               >
+                {/* Crisp Architectural Matting & Image Frame */}
                 <div>
-                  {/* Project Image Frame */}
-                  <div className="relative h-72 sm:h-80 overflow-hidden bg-[#DCD3C5]/30">
-                    <img
-                      src={project.heroImage}
-                      alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover filter brightness-[0.98] group-hover:scale-103 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute top-3 left-3 bg-[#FAF8F5]/92 backdrop-blur-xs px-2.5 py-1 border border-[#26201C]/10 text-[10px] uppercase font-sans tracking-widest text-[#26201C]">
-                      {project.category}
+                  <div className="bg-[#FAF8F5] p-2.5 border border-[#E8DFD1]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#ECE6DA]">
+                      <img
+                        src={project.heroImage}
+                        alt={project.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                      />
                     </div>
-                    {project.year && (
-                      <div className="absolute top-3 right-3 bg-[#26201C]/80 text-[#FAF8F5] text-[10px] font-mono px-2 py-0.5">
-                        {project.year}
-                      </div>
-                    )}
                   </div>
 
-                  {/* Project Details */}
-                  <div className="p-6 space-y-3">
-                    {(project.location || project.area) && (
-                      <div className="flex items-center justify-between text-[11px] font-sans text-[#686F58]">
-                        <span>{project.location}</span>
-                        {project.area && <span>{project.area}</span>}
-                      </div>
-                    )}
+                  {/* Placard Copy */}
+                  <div className="px-2 pt-4 pb-2 space-y-2">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#72563F]">
+                      <span>WORK {(idx + 1).toString().padStart(2, '0')}</span>
+                      <span className="uppercase tracking-wider">{project.category}</span>
+                    </div>
 
-                    <h3 className="font-serif text-2xl text-[#26201C] group-hover:text-[#B46B4E] transition-colors leading-snug">
+                    <h3 className="font-serif text-xl text-[#29231F] group-hover:text-[#72563F] transition-colors leading-snug">
                       {project.title}
                     </h3>
 
-                    {project.tagline && (
-                      <p className="font-serif italic text-xs text-[#26201C]/75 line-clamp-2">
-                        &ldquo;{project.tagline}&rdquo;
-                      </p>
-                    )}
+                    <p className="text-xs text-[#72563F] font-sans font-medium flex items-center space-x-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#A68B62] shrink-0" />
+                      <span className="truncate">{project.location}</span>
+                    </p>
 
-                    <p className="text-xs text-[#26201C]/70 font-sans font-light leading-relaxed line-clamp-3 pt-1">
-                      {project.shortOverview || project.description}
+                    <p className="text-xs text-[#29231F]/70 font-sans line-clamp-2 leading-relaxed">
+                      {project.tagline || project.shortOverview}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 border-t border-[#DCD3C5]/50 flex items-center justify-between">
-                  <span className="text-[10px] tracking-widest uppercase font-sans text-[#686F58]">
-                    Dossier {String(idx + 1).padStart(2, '0')}
+                <div className="px-2 pt-3 mt-2 border-t border-[#E8DFD1] flex items-center justify-between text-xs font-sans text-[#72563F] font-semibold">
+                  <span className="flex items-center space-x-1.5">
+                    <Eye className="w-3.5 h-3.5 text-[#A68B62]" />
+                    <span>Inspect Project Dossier</span>
                   </span>
-                  <div className="flex items-center space-x-1.5 text-xs font-sans uppercase tracking-wider text-[#26201C] group-hover:text-[#B46B4E] transition-colors font-medium">
-                    <span>Explore Work</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#B46B4E]" />
-                  </div>
+                  <Maximize2 className="w-3.5 h-3.5 text-[#A68B62]" />
                 </div>
               </article>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
+      </section>
 
-        {/* Bottom Banner */}
-        <div className="relative overflow-hidden bg-[#1F1B18] text-[#FAF8F5] p-10 sm:p-14 rounded-xs border border-[#FAF8F5]/10 shadow-lg text-center space-y-6">
-          <span className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.22em] font-sans text-[#BAA27E] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#B46B4E]" />
-            <span>Private Viewing</span>
+      {/* 3. STUDIO CONSULTATION BANNER */}
+      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 mt-16 sm:mt-20">
+        <div className="bg-[#29231F] text-[#F5F1E9] p-10 sm:p-14 rounded-xs border border-[#E8DFD1]/20 text-center space-y-5">
+          <span className="inline-block text-xs uppercase tracking-[0.22em] font-sans text-[#A68B62] font-semibold">
+            Private Studio Consultation &bull; Nashik Atelier
           </span>
 
-          <h3 className="font-serif text-3xl sm:text-4xl font-light text-white max-w-2xl mx-auto leading-snug">
-            Request an in-person viewing of our private client monographs.
+          <h3 className="font-serif text-3xl sm:text-4xl font-light text-white max-w-3xl mx-auto leading-snug">
+            Review Complete 2D Drawings, 3D Visualizations &amp; Material Specifications in Person
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#FAF8F5]/70 font-sans font-light max-w-xl mx-auto leading-relaxed">
-            Due to privacy agreements with select homeowners, not all residential commissions are published online. Visit our atelier to review complete architectural sets.
+          <p className="text-sm text-[#E8DFD1]/85 font-sans font-light max-w-2xl mx-auto leading-relaxed">
+            Meet interior designers Koyal Garud and Kunal Garud at 15, 2nd Floor, SK Open Mall, College Road, Nashik to discuss your residential or commercial space.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
-              onClick={() => onOpenEnquiry('Private Portfolio Viewing')}
-              className="px-8 py-3.5 bg-[#B46B4E] hover:bg-white text-white hover:text-[#1F1B18] text-xs uppercase tracking-widest font-sans font-medium transition-all duration-300 rounded-xs shadow-xs flex items-center space-x-2"
+              onClick={() => onOpenEnquiry('Portfolio Consultation')}
+              className="px-8 py-3.5 bg-[#72563F] hover:bg-[#F5F1E9] text-[#F5F1E9] hover:text-[#29231F] text-xs uppercase tracking-widest font-sans font-semibold transition-colors rounded-xs flex items-center space-x-2"
             >
-              <span>Schedule Private Review</span>
+              <span>Schedule Studio Meeting</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="px-7 py-3.5 border border-[#FAF8F5]/25 hover:border-white text-white text-xs uppercase tracking-wider font-sans font-medium transition-colors"
+              className="px-8 py-3.5 border border-[#E8DFD1]/40 hover:border-white text-[#F5F1E9] text-xs uppercase tracking-wider font-sans font-medium transition-colors"
             >
-              Contact Studio
+              Contact Studio Office
             </button>
           </div>
         </div>

@@ -4,34 +4,43 @@
 
 @layer base {
   :root {
-    --color-ivory: #FAF8F5;
-    --color-taupe: #DCD3C5;
-    --color-walnut: #26201C;
-    --color-olive: #686F58;
-    --color-clay: #B46B4E;
-    --color-charcoal: #1F1B18;
-    --color-espresso: #26201C;
-    --color-brass: #A58D67;
+    --color-ivory: #F5F1E9;
+    --color-espresso: #29231F;
+    --color-brown: #72563F;
+    --color-bronze: #A68B62;
+    --color-beige: #E8DFD1;
+    --color-white: #FFFFFF;
+    /* Legacy aliases mapped to exact palette */
+    --color-walnut: #29231F;
+    --color-taupe: #E8DFD1;
+    --color-olive: #72563F;
+    --color-clay: #72563F;
+    --color-charcoal: #29231F;
+    --color-brass: #A68B62;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #26201C;
+    background-color: #F5F1E9;
+    color: #29231F;
   }
 
   body {
     margin: 0;
     padding: 0;
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FAF8F5;
-    color: #26201C;
+    font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F5F1E9;
+    color: #29231F;
     overflow-x: hidden;
   }
 
+  h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+  }
+
   ::selection {
-    background-color: #26201C;
-    color: #FAF8F5;
+    background-color: #29231F;
+    color: #F5F1E9;
   }
 }
 
@@ -40,26 +49,26 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #F5F1E9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DCD3C5;
+  background: #E8DFD1;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B46B4E;
+  background: #72563F;
 }
 
-/* Architectural Plaster & Grain Patterns */
+/* Architectural Plaster & Gallery Environment */
 .bg-plaster {
-  background-color: #FAF8F5;
-  background-image: radial-gradient(rgba(38, 32, 28, 0.032) 1px, transparent 0);
+  background-color: #F5F1E9;
+  background-image: radial-gradient(rgba(41, 35, 31, 0.035) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
 .bg-plaster-dark {
-  background-color: #1F1B18;
-  background-image: radial-gradient(rgba(250, 248, 245, 0.038) 1px, transparent 0);
+  background-color: #29231F;
+  background-image: radial-gradient(rgba(245, 241, 233, 0.04) 1px, transparent 0);
   background-size: 28px 28px;
 }
 

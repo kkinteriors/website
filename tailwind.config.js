@@ -7,69 +7,79 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Natural & Earthy Architectural Palette
+        // Exact Brand Colour Palette
         ivory: {
           light: '#FAF8F5',
-          DEFAULT: '#F4EFE6', // Warm Tactile Limestone Plaster (Primary canvas)
+          DEFAULT: '#F5F1E9', // Warm Ivory (Dominant canvas)
           card: '#FFFFFF',
-          dark: '#EAE3D6',
+          dark: '#E8DFD1',    // Soft Beige
         },
-        walnut: {
-          light: '#4A3F37',
-          DEFAULT: '#26201C', // Deep Architectural Walnut (Headings & accents)
-          dark: '#1A1513',
+        espresso: {
+          light: '#3D342E',
+          DEFAULT: '#29231F', // Deep Espresso (Headings, primary typography & dark accents)
+          dark: '#1C1815',
         },
-        charcoal: {
-          light: '#2D2723',
-          DEFAULT: '#1F1B18', // Smoked Walnut / Monograph Dark (Reference 2 style)
-          dark: '#151210',
-        },
-        terracotta: {
-          light: '#C97D5F',
-          DEFAULT: '#B46B4E', // Warm Tuscan Clay / Terracotta (Reference 1 accent)
-          dark: '#94533A',
-        },
-        travertine: {
-          light: '#EFECE5',
-          DEFAULT: '#DCD3C5', // Natural Roman Travertine borders & dividers
-          dark: '#BDB09E',
-        },
-        olive: {
-          light: '#828A6E',
-          DEFAULT: '#686F58', // Muted Architectural Sage / Olive
-          dark: '#4D533F',
+        brown: {
+          light: '#8B6A4E',
+          DEFAULT: '#72563F', // Medium Brown (Buttons, secondary elements, borders)
+          dark: '#543F2E',
         },
         bronze: {
           light: '#BAA27E',
-          DEFAULT: '#A58D67', // Brushed Warm Bronze
-          dark: '#856F4C',
+          DEFAULT: '#A68B62', // Muted Bronze (Accents, trim, badges)
+          dark: '#876F4B',
         },
-        // Backward-compatibility aliases mapped to the refined palette
+        beige: {
+          light: '#F5F1E9',
+          DEFAULT: '#E8DFD1', // Soft Beige (Muted borders, subtle dividers)
+          dark: '#D8CCA6',
+        },
+        // Backward compatibility mappings
+        walnut: {
+          light: '#3D342E',
+          DEFAULT: '#29231F',
+          dark: '#1C1815',
+        },
+        charcoal: {
+          light: '#3D342E',
+          DEFAULT: '#29231F',
+          dark: '#1C1815',
+        },
+        terracotta: {
+          light: '#8B6A4E',
+          DEFAULT: '#72563F',
+          dark: '#543F2E',
+        },
+        travertine: {
+          light: '#F5F1E9',
+          DEFAULT: '#E8DFD1',
+          dark: '#A68B62',
+        },
+        olive: {
+          light: '#8B6A4E',
+          DEFAULT: '#72563F',
+          dark: '#543F2E',
+        },
         taupe: {
-          light: '#EAE3D6',
-          DEFAULT: '#DCD3C5',
-          dark: '#BDB09E',
+          light: '#F5F1E9',
+          DEFAULT: '#E8DFD1',
+          dark: '#A68B62',
         },
         clay: {
-          light: '#C97D5F',
-          DEFAULT: '#B46B4E',
-          dark: '#94533A',
+          light: '#8B6A4E',
+          DEFAULT: '#72563F',
+          dark: '#543F2E',
         },
-        espresso: {
-          light: '#4A3F37',
-          DEFAULT: '#26201C',
-          dark: '#1F1B18',
-        },
-        cream: '#F4EFE6',
+        cream: '#F5F1E9',
         brass: {
           light: '#BAA27E',
-          DEFAULT: '#A58D67',
-          dark: '#856F4C',
+          DEFAULT: '#A68B62',
+          dark: '#876F4B',
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Lora"', 'Georgia', 'serif'],
+        sans: ['"Source Sans 3"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       letterSpacing: {
         widest: '.2em',

@@ -33,6 +33,7 @@ import {
   updateProject,
   toggleProjectPublish,
   deleteProject,
+  syncVerifiedArchiveToSupabase,
 } from '../services/projectsService';
 import {
   getAllServices,
@@ -126,6 +127,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ user, onLogout, onView
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [copiedEnv, setCopiedEnv] = useState(false);
+  const [adminDataError, setAdminDataError] = useState<string | null>(null);
 
   const isConfigured = isSupabaseConfigured();
 
@@ -152,8 +154,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ user, onLogout, onView
       setVideos(vids);
       setPackages(pkgs);
       setSiteSettings(settings);
-    } catch (err) {
+      setAdminDataError(null);
+    } catch (err: any) {
       console.error('Error refreshing admin data:', err);
+      setAdminDataError(err?.message || 'Unable to load records from Supabase.');
     }
   };
 
@@ -207,9 +211,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ user, onLogout, onView
                 onClick={() => setActiveTab('overview')}
                 className="cursor-pointer flex items-center space-x-2.5 group"
               >
-                <span className="font-serif text-2xl tracking-widest text-[#FAF8F5] group-hover:text-brass transition-colors">
-                  KK
-                </span>
+                <div className="w-9 h-9 rounded-full bg-[#FAF8F5] p-0.5 border border-brass/50 flex items-center justify-center shrink-0">
+                  <img
+                    src="/assets/kk-logo.png"
+                    alt="KK Interior Design Studio"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
                 <span className="text-brass/60">•</span>
                 <span className="text-[11px] font-sans tracking-ultra uppercase text-cream/90 font-medium hidden sm:inline">
                   Studio Administration
@@ -370,6 +378,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ user, onLogout, onView
           MAIN CONTENT AREA
       ====================================================================== */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {adminDataError && (
+          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-900 text-xs font-sans rounded-xs">
+            <strong>Database Sync Notice:</strong> {adminDataError}
+          </div>
+        )}
         {activeTab === 'overview' && (
           <AdminOverview
             enquiries={enquiries}
@@ -418,28 +431,42 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ user, onLogout, onView
             initialOpenNew={openNewProjectOnMount}
             onClearOpenNew={() => setOpenNewProjectOnMount(false)}
             onSaveProject={async (projData) => {
-              if (projData.id) {
-                await updateProject(projData.id, projData);
-              } else {
-                await createProject(projData as any);
+              const res = projData.id
+                ? await updateProject(projData.id, projData)
+                : await createProject(projData as any);
+              if (!res.success) {
+                throw new Error(res.error || 'Could not save project to Supabase.');
               }
               await refreshAllData();
             }}
             onTogglePublish={async (id, isPub) => {
-              await toggleProjectPublish(id, isPub);
+              const res = await toggleProjectPublish(id, isPub);
+              if (!res.success) {
+                throw new Error(res.error || 'Could not update publication status.');
+              }
               await refreshAllData();
             }}
             onDeleteProject={async (id) => {
-              await deleteProject(id);
+              const res = await deleteProject(id);
+              if (!res.success) {
+                throw new Error(res.error || 'Could not delete project from Supabase.');
+              }
               await refreshAllData();
             }}
             onReorder={async (reordered) => {
               setProjects(reordered);
-              // Save orders
               for (const p of reordered) {
-                await updateProject(p.id, { display_order: p.display_order });
+                const res = await updateProject(p.id, { display_order: p.display_order });
+                if (!res.success) {
+                  throw new Error(res.error || 'Could not save project order.');
+                }
               }
               await refreshAllData();
+            }}
+            onSyncVerifiedArchive={async () => {
+              const res = await syncVerifiedArchiveToSupabase();
+              await refreshAllData();
+              return res;
             }}
           />
         )}

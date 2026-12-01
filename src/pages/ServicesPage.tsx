@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, ChevronUp, Sparkles, Layers, Compass, Ruler, Hammer } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  Compass,
+  Ruler,
+  Hammer,
+} from 'lucide-react';
 import { PackagesSection } from '../components/PackagesSection';
 import type { SiteSettings } from '../types';
 
@@ -15,219 +24,229 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const disciplines = [
+  // Official services verified directly from KK Interior Design Studio Profile PDF (Page 4)
+  // paired with authentic PDF drawings & executed photography
+  const services = [
     {
-      id: 'residential',
+      id: 'drawings',
       num: '01',
-      title: 'Comprehensive Residential Interior Architecture',
-      subtitle: 'Private Residences & Luxury Apartments',
+      title: 'Consultancy with Drawings',
+      subtitle: 'Official Service Tier • Architectural Drawings',
       icon: Layers,
+      image: '/assets/extracted_pdf/page_04_img_02.jpg',
+      imageCaption: '2D Architectural Space Planning Layout — Official Studio Profile',
       description:
-        'Complete end-to-end interior architecture for luxury penthouses, private villas, and contemporary apartments. We re-engineer spatial flow, choreograph daylight, and design every room as a harmonious living environment.',
+        'Comprehensive architectural layout and technical drawing packages for residential and commercial clients who already have execution teams and require precise design blueprints.',
       deliverables: [
-        'Spatial layout optimization & civil structural modifications',
-        'Custom lighting design, electrical plans & daylight choreography',
-        'Floor, ceiling & wall finish schedules (plaster, stone, oak)',
-        'Comprehensive 3D visual simulations & photorealistic elevations',
-        'Bespoke sanitaryware, bathroom & kitchen architectural design',
+        '2D architectural spatial layouts and furniture placement plans',
+        '3D visualization perspectives & interior color studies',
+        'Detailed working drawings (civil changes, carpentry & joinery)',
+        'Services drawings (electrical, lighting points & plumbing schedules)',
       ],
-      idealFor: 'Full-home transformations, new luxury possession, and bespoke villas',
+      idealFor:
+        'Clients with independent contractors seeking complete 2D, 3D, working, and services drawings.',
     },
     {
-      id: 'millwork',
+      id: 'supervision',
       num: '02',
-      title: 'Bespoke Millwork, Doors & Architectural Joinery',
-      subtitle: 'Artisan Cabinetry & Signature Portals',
-      icon: Hammer,
-      description:
-        'Custom-crafted architectural millwork engineered to millimeter precision. From our signature monumental double pivot doors to integrated fluted wall paneling, concealed wardrobes, and floating stone credenzas.',
-      deliverables: [
-        'Signature grand monumental entrance & interior pivot doors',
-        'Custom walk-in dressing suites with concealed LED joinery',
-        'Acoustic wall paneling in European white oak & linen',
-        'Curated bookmatched veneer selection & solid wood profiling',
-        'Bespoke architectural hardware in brushed bronze & blackened steel',
-      ],
-      idealFor: 'Clients seeking heirloom-quality joinery and statement architectural features',
-    },
-    {
-      id: 'commercial',
-      num: '03',
-      title: 'Commercial & Boutique Hospitality Environments',
-      subtitle: 'Executive Suites, Galleries & Dining',
+      title: 'Consultancy with Supervision',
+      subtitle: 'Official Service Tier • Drawings & Site Supervision',
       icon: Compass,
+      image: '/assets/extracted_pdf/page_04_img_03.jpg',
+      imageCaption: '3D Isometric Spatial Visualization — Official Studio Profile',
       description:
-        'Atmospheric commercial spaces designed to reinforce brand prestige and human comfort. We translate institutional identity into quiet, elegant environments with acoustic calm and durable materiality.',
+        'Combines full 2D and 3D design documentation with scheduled on-site supervision and material specification to ensure contractors build faithfully to design drawings.',
       deliverables: [
-        'Executive boardrooms, private family offices & design studios',
-        'Boutique restaurant, café & private member club interiors',
-        'Acoustically engineered ceiling & partition systems',
-        'High-traffic architectural stone & commercial finish specifications',
-        'Complete regulatory compliance, MEP & HVAC coordination',
+        'Complete 2D architectural plans & 3D spatial drawings',
+        'On-site supervision visits across project execution milestones',
+        'Material specification guidance (timber, stone, laminates & hardware)',
       ],
-      idealFor: 'Discerning businesses, executive offices, and boutique hospitality brands',
+      idealFor:
+        'Clients coordinating contractors directly while relying on designer oversight and material curation.',
     },
     {
       id: 'turnkey',
-      num: '04',
-      title: 'Turnkey Atelier Execution & Construction Oversight',
-      subtitle: 'Single-Point Accountability & Site Supervision',
+      num: '03',
+      title: 'Turnkey Project Execution',
+      subtitle: 'Official Service Tier • End-to-End Delivery',
       icon: Ruler,
+      image: '/assets/extracted_pdf/page_04_img_04.jpg',
+      imageCaption: 'Executed Custom TV Unit & Timber Doorway — Official Studio Profile',
       description:
-        'We oversee every detail on site from structural demolition to the final white-glove styling. Our rigorous project management ensures exacting adherence to drawings, material provenance, and strict timeline milestones.',
+        'Complete single-point design and build execution under KK Interior Design Studio supervision—combining architectural drawings, dedicated site supervisor, material supply, fixed time period planning, and labour contracting.',
       deliverables: [
-        'Dedicated on-site architectural supervisor & project manager',
-        'Detailed itemized Bill of Quantities (BOQ) with transparent costs',
-        'Artisan contractor coordination & weekly milestone reporting',
-        'Material quality verification & provenance certifications',
-        'White-glove handover with complete maintenance manuals',
+        'Complete 2D layouts and 3D interior drawings',
+        'Dedicated site supervisor overseeing daily site progress',
+        'Full material supply & coordinated vendor procurement',
+        'Fixed time period planning & full labour contract execution',
       ],
-      idealFor: 'Clients who want complete peace of mind and uncompromising build quality',
+      idealFor:
+        'Homeowners and commercial brands seeking complete design, materials, and build accountability.',
+    },
+    {
+      id: 'commercial-residential',
+      num: '04',
+      title: 'Residential & Commercial Interiors',
+      subtitle: 'Villas, Residences, Salons, Cafes & Corporate Offices',
+      icon: Hammer,
+      image: '/assets/extracted_pdf/page_36_img_01.jpg',
+      imageCaption: 'Mrs. Meenakshi Kothmire Residence, Nashik — Coffered Living Room',
+      description:
+        'Across 10+ years and more than 100 completed projects, our team of interior designers, 3D visualizers, contractors, project managers, and supervisors shapes functional residential and commercial spaces across Nashik, Kalyan, Thane, and Mumbai.',
+      deliverables: [
+        'Private villas, bungalows, and multi-room residences',
+        'Luxury salons and spa environments with specialized styling & wash stations',
+        'Boutique cafes and corporate executive office interiors',
+      ],
+      idealFor:
+        'Residential families, luxury salon founders, hospitality spaces, and corporate offices.',
     },
   ];
 
   const faqs = [
     {
-      q: 'What is the studio’s design process and how does a commission begin?',
-      a: 'Every commission begins with an initial 30-minute discovery conversation where we review your architectural floorplans, timeline, and lifestyle requirements. We then conduct an on-site spatial study and present a comprehensive design proposal outlining scope, 3D simulations, and itemized fee structures.',
+      q: 'What are the core service options offered by KK Interior Design Studio?',
+      a: 'We offer three clear engagement pathways as detailed in our company profile: Consultancy with Drawings (2D, 3D, working & services drawings), Consultancy with Supervision (2D/3D drawings, site supervision & material specification), and Turnkey Project Execution (drawings, site supervisor, material supply, fixed time period & labour contract).',
     },
     {
-      q: 'Do you take on projects outside your primary studio location?',
-      a: 'Yes. We accept selective residential and boutique commercial commissions across India. For outstation projects, our principal design team conducts scheduled on-site inspections while collaborating with verified local contractors and our trusted master artisans.',
+      q: 'Which cities and regions do you serve?',
+      a: 'Our office is located at 15, 2nd Floor, SK Open Mall, Near BYK Signal, College Road, Nashik. We design and execute residential and commercial commissions across Nashik, Kalyan, Thane, and Mumbai.',
     },
     {
-      q: 'Can KK Interiors & Designs work with our existing civil architect or contractor?',
-      a: 'Certainly. We regularly collaborate with civil architects, structural engineers, and independent general contractors, providing detailed architectural interior sets, MEP schematics, and joinery drawings to ensure seamless integration.',
-    },
-    {
-      q: 'What is the typical timeline for a complete residential commission?',
-      a: 'Design schematics, 3D visualizations, and material selections typically take 4 to 8 weeks. Site execution ranges from 3 to 6 months depending on the scale, structural re-engineering, and bespoke joinery complexity.',
-    },
-    {
-      q: 'How are material procurement and transparency handled?',
-      a: 'We operate with strict financial transparency. Clients receive itemized bills of quantities and direct manufacturer invoices for natural stones, woods, fittings, and appliances, ensuring complete provenance with zero hidden markups.',
-    },
-    {
-      q: 'Are your designs completely custom, or do you use catalog templates?',
-      a: 'Every KK Interiors project is 100% bespoke. We do not use cookie-cutter templates or mass-produced modular cabinets. Every room layout, millwork detail, door profile, and material combination is designed uniquely for you.',
+      q: 'How do Silver, Gold, and Platinum Packages work?',
+      a: 'The three package tiers provide structured comparison options. Items currently marked as "Requires Studio Confirmation" are customized and confirmed by founders Koyal Garud and Kunal Garud after reviewing your property layout and exact requirements.',
     },
   ];
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 bg-[#FAF8F5] text-[#26201C] min-h-screen">
-      {/* Background Plaster Texture */}
-      <div className="absolute inset-0 bg-plaster opacity-60 pointer-events-none" />
+    <div className="pt-28 sm:pt-32 pb-24 bg-[#F5F1E9] text-[#29231F] min-h-screen relative">
+      <div className="absolute inset-0 bg-plaster opacity-50 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Page Header */}
-        <div className="flex items-center space-x-2.5 text-xs tracking-[0.24em] uppercase font-sans text-[#686F58] mb-6 pb-4 border-b border-[#DCD3C5]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B46B4E]" />
-          <span>Scope of Practice &bull; Architectural Disciplines</span>
+      {/* A. SERVICES SECTION */}
+      <div className="relative w-full px-6 sm:px-12 lg:px-20 xl:px-24">
+        <div className="flex items-center space-x-2.5 text-xs tracking-[0.22em] uppercase font-sans text-[#72563F] mb-5 pb-4 border-b border-[#E8DFD1] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#72563F]" />
+          <span>Section A &bull; Official Scope of Practice</span>
         </div>
 
-        <div className="max-w-4xl space-y-6 mb-16 sm:mb-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#26201C] leading-[1.12] tracking-tight">
-            We breathe life into design through structural clarity and bespoke joinery.
+        <div className="max-w-4xl space-y-5 mb-14">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#29231F] leading-[1.1] tracking-tight">
+            Services tailored from initial spatial drawings to full turnkey handover.
           </h1>
-          <p className="font-sans text-base sm:text-lg text-[#26201C]/80 font-light leading-relaxed max-w-3xl">
-            From comprehensive residential masterplans to single-element heirloom millwork, explore our architectural disciplines and execution standards.
+          <p className="font-sans text-sm sm:text-base text-[#29231F]/80 font-light leading-relaxed max-w-2xl">
+            Guided by interior designers Koyal Garud and Kunal Garud, choose the level of studio involvement suited to your residential or commercial commission.
           </p>
         </div>
 
-        {/* 4 Core Disciplines - Architectural Cards */}
-        <div className="space-y-12 mb-24">
-          {disciplines.map((item) => {
-            const Icon = item.icon;
+        {/* Service Cards with Authentic PDF Drawings & Project Photography */}
+        <div className="space-y-10 mb-20">
+          {services.map((srv) => {
+            const Icon = srv.icon;
             return (
               <div
-                key={item.id}
-                id={item.id}
-                className="bg-white/70 border border-[#DCD3C5] hover:border-[#B46B4E] transition-all duration-300 p-8 sm:p-12 rounded-xs shadow-xs"
+                key={srv.id}
+                className="bg-white border border-[#E8DFD1] hover:border-[#72563F] transition-colors p-6 sm:p-10 rounded-xs"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left Column: Number & Title */}
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <span className="font-mono text-2xl font-light text-[#B46B4E]">
-                          {item.num}
-                        </span>
-                        <span className="text-[10px] tracking-widest uppercase font-sans text-[#686F58]">
-                          {item.subtitle}
-                        </span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  {/* Left: Authentic Architectural Photo / Technical Visual */}
+                  <div className="lg:col-span-4">
+                    <div className="bg-[#FAF8F5] p-2.5 border border-[#E8DFD1]">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-[#ECE6DA]">
+                        <img
+                          src={srv.image}
+                          alt={srv.imageCaption}
+                          className="w-full h-full object-cover object-center"
+                        />
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#DCD3C5] flex items-center justify-center">
-                        <Icon className="w-4 h-4 text-[#B46B4E]" />
-                      </div>
-                    </div>
-
-                    <h2 className="font-serif text-2xl sm:text-3xl text-[#26201C] font-normal leading-snug">
-                      {item.title}
-                    </h2>
-
-                    <p className="text-xs sm:text-sm text-[#26201C]/75 font-sans font-light leading-relaxed">
-                      {item.description}
-                    </p>
-
-                    <div className="pt-2">
-                      <span className="text-[11px] font-sans text-[#686F58] font-medium block mb-1">
-                        Recommended for:
-                      </span>
-                      <span className="text-xs font-serif italic text-[#26201C]">
-                        {item.idealFor}
-                      </span>
-                    </div>
-
-                    <div className="pt-2">
-                      <button
-                        type="button"
-                        onClick={() => onOpenEnquiry(item.title)}
-                        className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider font-sans font-medium text-[#B46B4E] hover:text-[#26201C] transition-colors"
-                      >
-                        <span>Commission this scope</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
+                      <p className="mt-2 text-[11px] font-sans text-[#72563F] text-center">
+                        {srv.imageCaption}
+                      </p>
                     </div>
                   </div>
 
-                  {/* Right Column: Key Deliverables List */}
-                  <div className="lg:col-span-7 bg-[#FAF8F5] p-6 sm:p-8 border border-[#DCD3C5]/70 rounded-xs space-y-3">
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium block mb-2">
-                      Scope Inclusions &amp; Architectural Deliverables
-                    </span>
-                    <ul className="space-y-3">
-                      {item.deliverables.map((del, dIdx) => (
-                        <li key={dIdx} className="flex items-start space-x-3 text-xs sm:text-sm text-[#26201C]/80 font-sans">
-                          <Check className="w-4 h-4 text-[#B46B4E] shrink-0 mt-0.5" />
-                          <span>{del}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {/* Middle: Narrative & CTA */}
+                  <div className="lg:col-span-4 space-y-4">
+                    <div className="flex items-center space-x-3">
+                      <span className="font-mono text-2xl font-light text-[#72563F]">
+                        {srv.num}
+                      </span>
+                      <div className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E8DFD1] flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-[#72563F]" />
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] uppercase tracking-wider font-mono text-[#A68B62] font-semibold">
+                      {srv.subtitle}
+                    </p>
+
+                    <h2 className="font-serif text-2xl sm:text-3xl text-[#29231F] font-normal leading-snug">
+                      {srv.title}
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-[#29231F]/80 font-sans font-light leading-relaxed">
+                      {srv.description}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenEnquiry(srv.title)}
+                      className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider font-sans font-semibold text-[#72563F] hover:text-[#29231F] transition-colors pt-1"
+                    >
+                      <span>Enquire About This Service</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Right: Verified Deliverables */}
+                  <div className="lg:col-span-4 bg-[#FAF8F5] p-6 border border-[#E8DFD1] rounded-xs space-y-3 self-stretch flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-[#72563F] font-semibold block">
+                        Deliverables &amp; Scope
+                      </span>
+                      <ul className="space-y-2.5">
+                        {srv.deliverables.map((del, dIdx) => (
+                          <li
+                            key={dIdx}
+                            className="flex items-start space-x-2.5 text-xs text-[#29231F]/85 font-sans"
+                          >
+                            <Check className="w-4 h-4 text-[#72563F] shrink-0 mt-0.5" />
+                            <span>{del}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-[#E8DFD1] text-xs font-sans">
+                      <span className="font-semibold text-[#72563F] block mb-0.5">
+                        Recommended for:
+                      </span>
+                      <span className="italic font-serif text-[#29231F]/85">{srv.idealFor}</span>
+                    </div>
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
+      </div>
 
-        {/* Embedded Packages Section */}
-        <div className="mb-24">
-          <PackagesSection onSelectPackage={(pkgName) => onOpenEnquiry(pkgName)} />
-        </div>
+      {/* B. DEDICATED PACKAGES COMPARISON SECTION (Silver / Gold / Platinum) */}
+      <PackagesSection onSelectPackage={(pkgName) => onOpenEnquiry(pkgName)} />
 
-        {/* Studio FAQs (Reference 2 Monograph Style) */}
-        <div className="mb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-4 border-b border-[#DCD3C5]">
+      {/* C. PRACTICE FAQs & CONSULTATION CTA */}
+      <div className="relative w-full px-6 sm:px-12 lg:px-20 xl:px-24 pt-20">
+        <div className="mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-[#E8DFD1]">
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium block mb-2">
+              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#72563F] font-semibold block mb-2">
                 Frequently Asked Questions
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#26201C]">
-                Understanding Our Working Practice
+              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]">
+                Understanding Our Practice
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#686F58] mt-2 sm:mt-0">
-              COMMISSIONS / PROTOCOLS
+            <span className="text-xs font-mono text-[#A68B62] mt-2 sm:mt-0">
+              COMMISSIONS &amp; CONSULTATIONS
             </span>
           </div>
 
@@ -237,25 +256,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               return (
                 <div
                   key={idx}
-                  className="bg-white/80 border border-[#DCD3C5] rounded-xs transition-colors"
+                  className="bg-white border border-[#E8DFD1] rounded-xs transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full text-left p-6 sm:p-7 flex items-center justify-between space-x-4 focus:outline-none"
+                    className="w-full text-left p-6 flex items-center justify-between space-x-4 focus:outline-none"
                   >
-                    <span className="font-serif text-lg sm:text-xl text-[#26201C]">
-                      {faq.q}
-                    </span>
+                    <span className="font-serif text-lg sm:text-xl text-[#29231F]">{faq.q}</span>
                     {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-[#B46B4E] shrink-0" />
+                      <ChevronUp className="w-5 h-5 text-[#72563F] shrink-0" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-[#686F58] shrink-0" />
+                      <ChevronDown className="w-5 h-5 text-[#A68B62] shrink-0" />
                     )}
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-7 sm:px-7 text-xs sm:text-sm text-[#26201C]/75 font-sans font-light leading-relaxed border-t border-[#DCD3C5]/40 pt-4">
+                    <div className="px-6 pb-6 text-xs sm:text-sm text-[#29231F]/80 font-sans font-light leading-relaxed border-t border-[#E8DFD1] pt-4">
                       {faq.a}
                     </div>
                   )}
@@ -265,36 +282,35 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           </div>
         </div>
 
-        {/* Final CTA Banner */}
-        <div className="relative overflow-hidden bg-[#1F1B18] text-[#FAF8F5] p-10 sm:p-14 rounded-xs border border-[#FAF8F5]/10 shadow-lg text-center space-y-6">
-          <span className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.22em] font-sans text-[#BAA27E] font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-[#B46B4E]" />
-            <span>Consultation Request</span>
+        {/* Consultation CTA */}
+        <div className="bg-[#29231F] text-[#F5F1E9] p-10 sm:p-14 rounded-xs border border-[#72563F]/30 text-center space-y-5">
+          <span className="inline-block text-xs uppercase tracking-[0.22em] font-sans text-[#A68B62] font-semibold">
+            Consultation Request
           </span>
 
           <h3 className="font-serif text-3xl sm:text-4xl font-light text-white max-w-2xl mx-auto leading-snug">
-            Have a project or floorplan ready for architectural review?
+            Ready to discuss your residential or commercial space?
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#FAF8F5]/70 font-sans font-light max-w-xl mx-auto leading-relaxed">
-            Share your property location and requirements. We will prepare an initial appraisal and schedule an architectural discovery session.
+          <p className="text-xs sm:text-sm text-[#F5F1E9]/75 font-sans font-light max-w-xl mx-auto leading-relaxed">
+            Share your property details and brief. Koyal Garud and Kunal Garud will recommend the right consultancy or turnkey scope.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => onOpenEnquiry('Services Consultation')}
-              className="px-8 py-3.5 bg-[#B46B4E] hover:bg-white text-white hover:text-[#1F1B18] text-xs uppercase tracking-widest font-sans font-medium transition-all duration-300 rounded-xs shadow-xs flex items-center space-x-2"
+              className="px-8 py-3.5 bg-[#72563F] hover:bg-[#A68B62] text-[#F5F1E9] text-xs uppercase tracking-widest font-sans font-semibold transition-colors rounded-xs flex items-center space-x-2"
             >
-              <span>Book Discovery Session</span>
+              <span>Schedule Consultation</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/portfolio')}
-              className="px-7 py-3.5 border border-[#FAF8F5]/25 hover:border-white text-white text-xs uppercase tracking-wider font-sans font-medium transition-colors"
+              className="px-7 py-3.5 border border-[#F5F1E9]/25 hover:border-white text-white text-xs uppercase tracking-wider font-sans font-medium transition-colors"
             >
-              View Selected Works
+              Explore 3D Portfolio
             </button>
           </div>
         </div>

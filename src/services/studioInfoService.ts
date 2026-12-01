@@ -5,13 +5,38 @@ const LOCAL_STORAGE_KEY = 'kk_studio_info_store';
 
 export const defaultStudioInfo: StudioInfo = {
   id: 'studio_about',
-  headline: 'Spaces shaped around quiet proportion, daylight, and honest materials.',
-  introParagraph: '',
-  philosophyText: '',
-  approachText: '',
-  commitmentText: '',
-  whyChooseUsEnabled: false,
-  whyChooseUsItems: [],
+  headline: 'Spaces shaped around quiet proportion, natural warmth, and honest materials.',
+  introParagraph:
+    'KK Interior Design Studio is a distinguished interior design and architecture practice based in Nashik, Maharashtra, founded by interior designers Koyal Garud and Kunal Garud. With over 10 years of practice and more than 100 executed commissions across Nashik, Thane, Kalyan, and Mumbai, our studio designs tailored residential sanctuaries and refined commercial environments.',
+  philosophyText:
+    'We believe interior architecture should emerge from the rituals of those who inhabit it. By pairing raw natural materials with tailored joinery, understated textures, and disciplined light planning, we create spaces that age with grace.',
+  approachText:
+    'From initial concept sketches to 3D architectural visualization, material procurement, on-site supervision, and complete turnkey delivery, we orchestrate every detail with meticulous oversight.',
+  commitmentText:
+    'Operating from our atelier at SK Open Mall on College Road, Nashik, we maintain hands-on involvement on every site, collaborating with master carpenters, stonemasons, and metal artisans.',
+  whyChooseUsEnabled: true,
+  whyChooseUsItems: [
+    {
+      id: 'why-1',
+      title: '10+ Years of Professional Architectural & Interior Practice',
+      description: 'Over a decade of dedicated interior practice in Nashik and across Maharashtra.',
+    },
+    {
+      id: 'why-2',
+      title: '100+ Completed Residential & Commercial Commissions',
+      description: 'Extensive portfolio spanning private residences and high-traffic commercial salons.',
+    },
+    {
+      id: 'why-3',
+      title: 'Bespoke Turnkey Delivery & Direct Site Supervision by Founders',
+      description: 'Every project is personally designed and supervised on site by Koyal Garud and Kunal Garud.',
+    },
+    {
+      id: 'why-4',
+      title: 'Curated Material Integrity & Custom Architectural Joinery',
+      description: 'Heirloom joinery, natural stones, and branded hardware with transparent BOQ accounting.',
+    },
+  ],
   updated_at: new Date().toISOString(),
 };
 

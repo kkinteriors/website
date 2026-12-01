@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getPublicPackageTiers } from '../services/packagesService';
 import type { PackageTier } from '../types';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Info, MinusCircle } from 'lucide-react';
 
 interface PackagesSectionProps {
   onSelectPackage: (packageName: string) => void;
@@ -15,9 +15,9 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
     let mounted = true;
     const loadPackages = async () => {
       try {
-        const { publishedTiers } = await getPublicPackageTiers();
+        const { displayTiers } = await getPublicPackageTiers();
         if (mounted) {
-          setTiers(publishedTiers || []);
+          setTiers(displayTiers || []);
           setIsLoading(false);
         }
       } catch (err) {
@@ -37,250 +37,206 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
   }, []);
 
   return (
-    <section id="packages" className="py-24 sm:py-32 bg-[#FAF8F5] text-[#26201C] border-t border-[#DCD3C5] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+    <section
+      id="packages"
+      className="py-16 sm:py-24 bg-[#FAF8F5] text-[#29231F] border-t border-b border-[#E8DFD1] relative overflow-hidden"
+    >
+      <div className="w-full px-6 sm:px-12 lg:px-20 xl:px-24">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 pb-6 border-b border-[#DCD3C5]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-6 border-b border-[#E8DFD1] gap-4">
           <div>
-            <div className="flex items-center space-x-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#686F58] mb-3 font-medium">
-              <span className="w-5 h-px bg-[#B46B4E]" />
-              <span>Section 06 &bull; Engagement Tiers</span>
+            <div className="flex items-center space-x-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#72563F] mb-2 font-semibold">
+              <span className="w-5 h-px bg-[#72563F]" />
+              <span>Section B &bull; Interior Engagement Packages</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#26201C] leading-tight">
-              Design Engagements &amp; Scopes
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#29231F] leading-tight">
+              Silver, Gold &amp; Platinum Packages
             </h2>
           </div>
 
-          <p className="mt-4 md:mt-0 font-sans text-xs sm:text-sm text-[#26201C]/75 max-w-md font-light leading-relaxed">
-            Structured scope tiers engineered for transparency from day one. Every engagement is calibrated to your spatial scale during initial consultation.
+          <p className="font-sans text-xs sm:text-sm text-[#29231F]/75 max-w-lg font-light leading-relaxed">
+            Compare engagement tiers below. Where exact tier inclusions or square-foot pricing have not yet been finalized in studio records, items are transparently marked as requiring studio confirmation.
           </p>
         </div>
 
-        {/* CASE 1: NO PUBLISHED TIERS (UNDERSTATED DRAFTS STATE) */}
-        {!isLoading && tiers.length === 0 ? (
-          <div className="my-10 py-16 px-6 sm:px-14 border border-[#DCD3C5] bg-white/70 text-center max-w-3xl mx-auto space-y-6 shadow-xs rounded-xs">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#DCD3C5] text-[#B46B4E] mx-auto bg-[#FAF8F5]">
-              <span className="font-serif italic text-lg">&sect;</span>
-            </div>
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#686F58] font-medium">
-                Engagement &bull; Scopes
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#26201C] font-normal">
-                Bespoke Design Engagements
-              </h3>
-            </div>
-            <p className="font-sans text-xs sm:text-sm text-[#26201C]/75 font-light leading-relaxed max-w-xl mx-auto">
-              Every commission is evaluated individually to align with your architectural scale, timeline, and material program. Contact the atelier for a tailored engagement proposal.
-            </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="#contact"
-                className="inline-block px-7 py-3 bg-[#26201C] text-[#FAF8F5] text-xs uppercase tracking-widest font-sans hover:bg-[#B46B4E] transition-all duration-300 rounded-xs shadow-xs"
-              >
-                Request Custom Proposal
-              </a>
-            </div>
+        {/* Loading skeleton or 3-Tier Comparison Grid */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            {[1, 2, 3].map((k) => (
+              <div
+                key={k}
+                className="h-96 bg-white/70 border border-[#E8DFD1] animate-pulse rounded-xs"
+              />
+            ))}
           </div>
         ) : (
-          /* CASE 2: CONFIRMED PUBLISHED TIERS */
-          <div
-            className={`grid gap-7 items-stretch ${
-              tiers.length === 1
-                ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto'
-                : tiers.length === 2
-                ? 'grid-cols-1 md:grid-cols-2'
-                : 'grid-cols-1 md:grid-cols-3'
-            }`}
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
             {tiers.map((tier, idx) => {
-              const isFeatured = tier.highlighted;
+              const isConfirmed = Boolean(tier.is_published);
+              const isFeatured = Boolean(tier.highlighted);
+
+              const includedServices = tier.features.filter(
+                (f) => f.note?.toLowerCase() === 'service'
+              );
+              const deliverables = tier.features.filter(
+                (f) =>
+                  f.note?.toLowerCase() === 'deliverable' ||
+                  (!f.note && f.included !== false)
+              );
+              const exclusions = tier.features.filter(
+                (f) => f.note?.toLowerCase() === 'exclusion' || f.included === false
+              );
 
               return (
                 <article
                   key={tier.id}
-                  className={`flex flex-col justify-between p-7 sm:p-8 border transition-all duration-300 rounded-xs ${
+                  className={`flex flex-col justify-between p-7 sm:p-8 border transition-colors rounded-xs ${
                     isFeatured
-                      ? 'bg-white border-2 border-[#B46B4E] shadow-md ring-1 ring-[#B46B4E]/30'
-                      : 'bg-white/70 border-[#DCD3C5] hover:border-[#26201C]/40 shadow-xs'
+                      ? 'bg-white border-2 border-[#72563F] shadow-md'
+                      : 'bg-white border-[#E8DFD1] hover:border-[#72563F]/60'
                   }`}
                 >
                   <div className="space-y-5">
-                    {/* Top Badge & Tier Index */}
-                    <div className="flex items-center justify-between pb-4 border-b border-[#DCD3C5]">
-                      <span className="font-mono text-xs tracking-wider uppercase text-[#B46B4E] font-semibold">
+                    {/* Tier Header & Confirmation Status */}
+                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E8DFD1]">
+                      <span className="font-mono text-xs tracking-wider uppercase text-[#72563F] font-semibold">
                         Tier 0{idx + 1}
                       </span>
-                      <span className="text-[10px] font-sans uppercase tracking-wider px-2 py-0.5 border border-[#B46B4E]/30 text-[#B46B4E] bg-[#B46B4E]/10 rounded-2xs">
-                        Available
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 border rounded-xs ${
+                          isConfirmed
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                            : 'border-[#A68B62]/50 bg-[#F5F1E9] text-[#72563F]'
+                        }`}
+                      >
+                        {isConfirmed ? 'Studio Confirmed' : 'Requires Studio Confirmation'}
                       </span>
                     </div>
 
-                    {/* Tier Name & Subtitle */}
-                    <div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#26201C]">
+                    {/* Package Name, Subtitle & Price / Custom Quote Status */}
+                    <div className="space-y-2">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#29231F]">
                         {tier.name}
                       </h3>
                       {tier.subtitle && (
-                        <p className="text-xs uppercase tracking-wider font-sans mt-0.5 text-[#686F58]">
+                        <p className="text-[11px] uppercase tracking-wider font-sans text-[#A68B62] font-medium">
                           {tier.subtitle}
                         </p>
                       )}
-                      {tier.showPrice && tier.priceLabel && (
-                        <p className="mt-3 text-sm font-mono text-[#B46B4E]">
-                          {tier.priceLabel}
+
+                      <div className="pt-2">
+                        <span className="block text-[10px] uppercase tracking-wider font-mono text-[#72563F]/80">
+                          Pricing Status
+                        </span>
+                        <p className="text-sm font-mono text-[#72563F] font-semibold mt-0.5">
+                          {tier.showPrice && tier.priceLabel
+                            ? tier.priceLabel
+                            : 'Custom Quote Upon Consultation'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Short Description */}
+                    <p className="text-xs sm:text-sm font-sans font-light leading-relaxed text-[#29231F]/80">
+                      {tier.description ||
+                        'Tailored architectural and interior engagement tier calibrated during initial project consultation.'}
+                    </p>
+
+                    {/* Included Services */}
+                    <div className="pt-4 border-t border-[#E8DFD1] space-y-2">
+                      <span className="block text-[10px] uppercase tracking-wider font-mono text-[#72563F] font-semibold">
+                        Included Services
+                      </span>
+                      {includedServices.length > 0 ? (
+                        <ul className="space-y-1.5">
+                          {includedServices.map((srv) => (
+                            <li
+                              key={srv.id}
+                              className="flex items-start space-x-2 text-xs text-[#29231F]/90"
+                            >
+                              <Check className="w-3.5 h-3.5 text-[#72563F] shrink-0 mt-0.5" />
+                              <span>{srv.featureText}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-xs italic text-[#29231F]/60 flex items-center space-x-1.5">
+                          <Info className="w-3.5 h-3.5 text-[#A68B62] shrink-0" />
+                          <span>Service scope requires studio confirmation</span>
                         </p>
                       )}
                     </div>
 
-                    {/* Description & Features */}
-                    <div className="space-y-4">
-                      {tier.description && (
-                        <p className="text-xs sm:text-sm font-sans font-light leading-relaxed text-[#26201C]/80">
-                          {tier.description}
+                    {/* Deliverables */}
+                    <div className="pt-4 border-t border-[#E8DFD1] space-y-2">
+                      <span className="block text-[10px] uppercase tracking-wider font-mono text-[#72563F] font-semibold">
+                        Deliverables
+                      </span>
+                      {deliverables.length > 0 ? (
+                        <ul className="space-y-1.5">
+                          {deliverables.map((del) => (
+                            <li
+                              key={del.id}
+                              className="flex items-start space-x-2 text-xs text-[#29231F]/90"
+                            >
+                              <Check className="w-3.5 h-3.5 text-[#72563F] shrink-0 mt-0.5" />
+                              <span>{del.featureText}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-xs italic text-[#29231F]/60 flex items-center space-x-1.5">
+                          <Info className="w-3.5 h-3.5 text-[#A68B62] shrink-0" />
+                          <span>Deliverables require studio confirmation</span>
                         </p>
                       )}
+                    </div>
 
-                      {tier.features.length > 0 && (
-                        <div className="pt-3 border-t border-[#DCD3C5] space-y-2">
-                          <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
-                            Confirmed Inclusions
-                          </span>
-                          <ul className="space-y-2">
-                            {tier.features.map((feat) => (
-                              <li key={feat.id} className="flex items-start space-x-2 text-xs sm:text-sm">
-                                <Check
-                                  className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
-                                    feat.included ? 'text-[#B46B4E]' : 'opacity-30'
-                                  }`}
-                                />
-                                <span className="text-[#26201C]/90 font-light">
-                                  {feat.featureText}
-                                  {feat.note && (
-                                    <span className="block text-[10px] text-[#26201C]/60 mt-0.5">
-                                      {feat.note}
-                                    </span>
-                                  )}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                    {/* Scope & Exclusions */}
+                    <div className="pt-4 border-t border-[#E8DFD1] space-y-2">
+                      <span className="block text-[10px] uppercase tracking-wider font-mono text-[#72563F] font-semibold">
+                        Scope &amp; Exclusions
+                      </span>
+                      {exclusions.length > 0 ? (
+                        <ul className="space-y-1.5">
+                          {exclusions.map((exc) => (
+                            <li
+                              key={exc.id}
+                              className="flex items-start space-x-2 text-xs text-[#29231F]/75"
+                            >
+                              <MinusCircle className="w-3.5 h-3.5 text-[#A68B62] shrink-0 mt-0.5" />
+                              <span>{exc.featureText}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-xs italic text-[#29231F]/60">
+                          {tier.statusNote || 'Scope & exclusions verified upon site appraisal'}
+                        </p>
                       )}
                     </div>
                   </div>
 
-                  {/* Package CTA */}
-                  <div className="pt-6 mt-6 border-t border-[#DCD3C5]">
+                  {/* Consultation CTA */}
+                  <div className="pt-6 mt-6 border-t border-[#E8DFD1]">
                     <button
                       type="button"
-                      onClick={() => onSelectPackage(`${tier.name} Package Inquiry`)}
-                      className={`w-full inline-flex items-center justify-center space-x-2 py-3 px-4 text-xs font-sans uppercase tracking-wider transition-all duration-300 rounded-xs ${
+                      onClick={() => onSelectPackage(tier.name)}
+                      className={`w-full inline-flex items-center justify-center space-x-2 py-3.5 px-4 text-xs font-sans uppercase tracking-wider font-semibold transition-colors rounded-xs ${
                         isFeatured
-                          ? 'bg-[#26201C] text-[#FAF8F5] hover:bg-[#B46B4E] font-medium shadow-xs'
-                          : 'border border-[#26201C]/30 text-[#26201C] hover:bg-[#26201C] hover:text-[#FAF8F5]'
+                          ? 'bg-[#72563F] text-[#F5F1E9] hover:bg-[#29231F]'
+                          : 'bg-[#F5F1E9] border border-[#72563F]/40 text-[#29231F] hover:bg-[#72563F] hover:text-[#F5F1E9]'
                       }`}
                     >
-                      <span>Discuss Requirements</span>
+                      <span>Enquire About {tier.name}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </article>
               );
             })}
-
-            {/* Custom Scope Card for Higher-Tier Scopes */}
-            {tiers.length === 1 && (
-              <article className="flex flex-col justify-between p-7 sm:p-8 border border-[#DCD3C5] bg-[#F4EFE6]/60 shadow-xs rounded-xs">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between pb-4 border-b border-[#DCD3C5]">
-                    <span className="font-mono text-xs tracking-wider uppercase text-[#686F58] font-semibold">
-                      Custom Scopes
-                    </span>
-                    <span className="text-[10px] font-sans uppercase tracking-wider px-2 py-0.5 border border-[#26201C]/20 text-[#26201C]/70 bg-white/60">
-                      Bespoke
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#26201C]">
-                      Turnkey &amp; Architecture
-                    </h3>
-                    <p className="text-xs uppercase tracking-wider font-sans mt-0.5 text-[#686F58]">
-                      Full Residence &bull; Villa &bull; Penthouse
-                    </p>
-                    <p className="mt-3 text-sm font-mono text-[#B46B4E]">
-                      Custom Quote Upon Consultation
-                    </p>
-                  </div>
-
-                  <p className="text-xs sm:text-sm font-sans font-light leading-relaxed text-[#26201C]/80">
-                    Comprehensive spatial masterplanning, architectural lighting schedules, bespoke millwork detailing, material procurement, and turnkey execution supervision.
-                  </p>
-
-                  <div className="pt-3 border-t border-[#DCD3C5] space-y-2">
-                    <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
-                      Engagement Highlights
-                    </span>
-                    <ul className="space-y-2">
-                      <li className="flex items-start space-x-2 text-xs sm:text-sm">
-                        <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#B46B4E]" />
-                        <span className="text-[#26201C]/90 font-light">Full turnkey interior execution &amp; site management</span>
-                      </li>
-                      <li className="flex items-start space-x-2 text-xs sm:text-sm">
-                        <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#B46B4E]" />
-                        <span className="text-[#26201C]/90 font-light">Bespoke furniture &amp; signature entrance woodwork</span>
-                      </li>
-                      <li className="flex items-start space-x-2 text-xs sm:text-sm">
-                        <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#B46B4E]" />
-                        <span className="text-[#26201C]/90 font-light">Curated material schedules &amp; artisanal stone joinery</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="pt-6 mt-6 border-t border-[#DCD3C5]">
-                  <button
-                    type="button"
-                    onClick={() => onSelectPackage('Custom Turnkey Architecture Inquiry')}
-                    className="w-full inline-flex items-center justify-center space-x-2 py-3 px-4 bg-[#26201C] text-[#FAF8F5] text-xs font-sans uppercase tracking-wider hover:bg-[#B46B4E] font-medium transition-all duration-300 rounded-xs shadow-xs"
-                  >
-                    <span>Request Tailored Proposal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </article>
-            )}
           </div>
         )}
-
-        {/* Special Offer / Atelier Spatial Discovery Banner (Direct Inspiration from Reference 1 "Decora") */}
-        <div className="mt-16 bg-gradient-to-r from-[#B46B4E] via-[#A65E42] to-[#8C4B33] text-[#FAF8F5] p-8 sm:p-12 rounded-sm relative overflow-hidden shadow-xl border border-[#B46B4E]">
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.24em] font-sans text-[#FAF8F5]/90 font-medium">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                <span>Special Studio Offering &bull; Limited Monthly Slots</span>
-              </div>
-              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light text-white leading-tight">
-                Begin with a 45-Minute Spatial Discovery Consultation
-              </h3>
-              <p className="text-xs sm:text-sm text-[#FAF8F5]/85 font-light leading-relaxed font-sans max-w-xl">
-                Review your floor plans, explore our tactile stone and timber samples, and evaluate structural feasibility with our studio directors before commencing your project.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <button
-                type="button"
-                onClick={() => onSelectPackage('Complimentary Spatial Discovery Consultation')}
-                className="inline-flex items-center space-x-2 px-7 py-3.5 bg-[#FAF8F5] text-[#26201C] hover:bg-[#26201C] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-sans font-medium transition-all duration-300 shadow-md rounded-xs group"
-              >
-                <span>Reserve Consultation Slot</span>
-                <ArrowUpRight className="w-4 h-4 text-[#B46B4E] group-hover:text-white transition-colors" />
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

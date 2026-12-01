@@ -17,6 +17,7 @@ import {
   Search,
   Image as ImageIcon,
   MapPin,
+  RefreshCw,
 } from 'lucide-react';
 
 interface AdminProjectsProps {
@@ -27,6 +28,13 @@ interface AdminProjectsProps {
   onTogglePublish: (id: string, isPublished: boolean) => Promise<void>;
   onDeleteProject: (id: string) => Promise<void>;
   onReorder: (projects: Project[]) => Promise<void>;
+  onSyncVerifiedArchive?: () => Promise<{
+    success: boolean;
+    beforeCount: number;
+    afterCount: number;
+    syncedCount: number;
+    error?: string;
+  }>;
 }
 
 const CATEGORIES: Project['category'][] = [
@@ -45,12 +53,16 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
   onTogglePublish,
   onDeleteProject,
   onReorder,
+  onSyncVerifiedArchive,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [projectToDelete, setProjectToDelete] = useState<Project | null>(null);
+  const [actionError, setActionError] = useState('');
+  const [syncMessage, setSyncMessage] = useState('');
+  const [isSyncing, setIsSyncing] = useState(false);
 
   // Form State (Clean starting state with NO hardcoded test defaults)
   const [title, setTitle] = useState('');
@@ -169,7 +181,7 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
     setHeroUploadNote('');
 
     try {
-      const res = await uploadProjectPhotograph(file, (pct) => setHeroUploadPercent(pct));
+      const res = await uploadProjectPhotograph(file, (pct: number) => setHeroUploadPercent(pct));
       if (res.success && res.url) {
         setHeroImage(res.url);
         if (res.error) {
@@ -281,32 +293,62 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
       .map((k) => k.trim())
       .filter(Boolean);
 
-    await onSaveProject({
-      id: editingProject?.id,
-      slug: editingProject?.slug,
-      title: title.trim(),
-      category,
-      location: location.trim(),
-      year: year.trim(),
-      completionDate: completionDate.trim(),
-      area: area.trim(),
-      tagline: tagline.trim(),
-      shortOverview: shortOverview.trim(),
-      description: description.trim(),
-      concept: concept.trim(),
-      materials: materialsArray,
-      keyFeatures: keyFeaturesArray,
-      heroImage: heroImage.trim(),
-      beforeImage: beforeImage.trim(),
-      afterImage: afterImage.trim(),
-      videoUrl: videoUrl.trim(),
-      galleryImages,
-      featured,
-      is_published: isPublished,
-    });
+    setActionError('');
+    setUploadError('');
 
-    setIsCreatingNew(false);
-    setEditingProject(null);
+    try {
+      await onSaveProject({
+        id: editingProject?.id,
+        slug: editingProject?.slug,
+        title: title.trim(),
+        category,
+        location: location.trim(),
+        year: year.trim(),
+        completionDate: completionDate.trim(),
+        area: area.trim(),
+        tagline: tagline.trim(),
+        shortOverview: shortOverview.trim(),
+        description: description.trim(),
+        concept: concept.trim(),
+        materials: materialsArray,
+        keyFeatures: keyFeaturesArray,
+        heroImage: heroImage.trim(),
+        beforeImage: beforeImage.trim(),
+        afterImage: afterImage.trim(),
+        videoUrl: videoUrl.trim(),
+        galleryImages,
+        featured,
+        is_published: isPublished,
+        isArchivalRecord: editingProject?.isArchivalRecord,
+        missingInformationNote: editingProject?.missingInformationNote,
+      });
+
+      setIsCreatingNew(false);
+      setEditingProject(null);
+    } catch (err: any) {
+      setUploadError(err?.message || 'Could not save project to Supabase.');
+    }
+  };
+
+  const handleSyncArchive = async () => {
+    if (!onSyncVerifiedArchive) return;
+    setIsSyncing(true);
+    setActionError('');
+    setSyncMessage('');
+    try {
+      const res = await onSyncVerifiedArchive();
+      if (!res.success) {
+        setActionError(res.error || 'Could not synchronize verified PDF archive to Supabase.');
+      } else {
+        setSyncMessage(
+          `Supabase Archive Synced: ${res.syncedCount} verified PDF projects synchronized (before: ${res.beforeCount}, after: ${res.afterCount}).`
+        );
+      }
+    } catch (err: any) {
+      setActionError(err?.message || 'Unexpected error synchronizing Supabase archive.');
+    } finally {
+      setIsSyncing(false);
+    }
   };
 
   const handleMoveUp = async (index: number) => {
@@ -342,15 +384,46 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleOpenAddModal}
-          className="inline-flex items-center space-x-2 px-5 py-2.5 bg-walnut text-ivory-light hover:bg-walnut-dark text-xs font-sans tracking-wider transition-colors rounded-xs shadow-xs"
-        >
-          <Plus className="w-3.5 h-3.5 text-olive-light" />
-          <span>New Project</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {onSyncVerifiedArchive && (
+            <button
+              type="button"
+              onClick={handleSyncArchive}
+              disabled={isSyncing}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-white border border-taupe text-walnut hover:border-walnut text-xs font-sans tracking-wider transition-colors rounded-xs shadow-xs disabled:opacity-60"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 text-brass ${isSyncing ? 'animate-spin' : ''}`} />
+              <span>{isSyncing ? 'Syncing Supabase...' : 'Sync PDF Archive (13 Works)'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleOpenAddModal}
+            className="inline-flex items-center space-x-2 px-5 py-2.5 bg-walnut text-ivory-light hover:bg-walnut-dark text-xs font-sans tracking-wider transition-colors rounded-xs shadow-xs"
+          >
+            <Plus className="w-3.5 h-3.5 text-olive-light" />
+            <span>New Project</span>
+          </button>
+        </div>
       </div>
+
+      {actionError && (
+        <div className="p-3.5 bg-red-50 border border-red-200 text-red-900 text-xs font-sans flex items-center justify-between gap-3 rounded-xs">
+          <span>{actionError}</span>
+          <button type="button" onClick={() => setActionError('')} className="text-red-700 underline">
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {syncMessage && (
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-sans flex items-center justify-between gap-3 rounded-xs">
+          <span>{syncMessage}</span>
+          <button type="button" onClick={() => setSyncMessage('')} className="text-emerald-700 underline">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Filter and Search Bar */}
       <div className="bg-[#FAF8F5] border border-taupe p-4 sm:p-5 rounded-xs space-y-4">
@@ -449,13 +522,25 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
                           Featured
                         </span>
                       )}
+                      {project.isArchivalRecord && (
+                        <span className="px-2 py-0.5 bg-[#72563F] text-[#F5F1E9] text-[10px] font-sans font-medium tracking-wide rounded-xs">
+                          Archival Profile
+                        </span>
+                      )}
                     </div>
 
                     {/* Publish Status Toggle */}
                     <div className="absolute top-3 right-3">
                       <button
                         type="button"
-                        onClick={() => onTogglePublish(project.id, !isPub)}
+                        onClick={async () => {
+                          setActionError('');
+                          try {
+                            await onTogglePublish(project.id, !isPub);
+                          } catch (err: any) {
+                            setActionError(err?.message || 'Could not update publish status.');
+                          }
+                        }}
                         title={isPub ? 'Click to set as draft (hide from website)' : 'Click to publish on website'}
                         className={`inline-flex items-center space-x-1 px-2.5 py-1 text-[10px] font-sans tracking-wide transition-colors rounded-xs shadow-xs ${
                           isPub
@@ -1170,8 +1255,14 @@ export const AdminProjects: React.FC<AdminProjectsProps> = ({
               <button
                 type="button"
                 onClick={async () => {
-                  await onDeleteProject(projectToDelete.id);
-                  setProjectToDelete(null);
+                  setActionError('');
+                  try {
+                    await onDeleteProject(projectToDelete.id);
+                    setProjectToDelete(null);
+                  } catch (err: any) {
+                    setActionError(err?.message || 'Could not delete project from Supabase.');
+                    setProjectToDelete(null);
+                  }
                 }}
                 className="flex-1 py-2.5 bg-red-700 hover:bg-red-800 text-white text-xs font-sans tracking-wide rounded-xs"
               >

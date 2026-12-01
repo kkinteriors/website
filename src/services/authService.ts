@@ -8,8 +8,8 @@ export const getStoredAdminUser = (): AdminUser | null => {
     const raw = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as AdminUser;
-    // Reject offline demo user if live Supabase is now configured
-    if (isSupabaseConfigured() && parsed.id === 'demo-admin-id') {
+    // Strictly reject any offline demo user in production or when Supabase is configured
+    if ((import.meta.env.PROD || isSupabaseConfigured()) && parsed.id === 'demo-admin-id') {
       localStorage.removeItem(AUTH_STORAGE_KEY);
       return null;
     }
@@ -54,11 +54,12 @@ export const verifyAdminSession = async (): Promise<AdminUser | null> => {
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(verifiedUser));
       return verifiedUser;
     } catch {
-      return getStoredAdminUser();
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      return null;
     }
   }
 
-  return getStoredAdminUser();
+  return null;
 };
 
 /**
@@ -160,18 +161,11 @@ export const loginAdmin = async (
     }
   }
 
-  // Fallback Demo Login (for offline testing prior to plugging in production Supabase credentials)
-  if (password.length >= 6) {
-    const demoUser: AdminUser = {
-      id: 'demo-admin-id',
-      email: cleanEmail,
-      role: 'admin',
-    };
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(demoUser));
-    return { success: true, user: demoUser };
-  }
-
-  return { success: false, error: 'Password must be at least 6 characters.' };
+  // Fail-closed: Admin access strictly requires Supabase authentication and admin_users allowlist
+  return {
+    success: false,
+    error: 'Supabase authentication is required. Please verify environment configuration and admin allowlist.',
+  };
 };
 
 /**

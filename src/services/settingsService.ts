@@ -5,25 +5,26 @@ const LOCAL_STORAGE_KEY = 'kk_site_settings_store';
 
 export const defaultSiteSettings: SiteSettings = {
   id: 'studio_default',
-  businessName: 'KK Interiors & Designs',
+  businessName: 'KK Interior Design Studio',
   websiteUrl: 'https://kkinterior.co',
-  tagline: 'Thoughtfully designed. Beautifully lived.',
-  phone: '',
-  whatsappNumber: '',
-  email: 'inquiries@kkinterior.co',
-  address: '',
+  tagline: 'Spaces shaped for living. Defined by quiet restraint and natural warmth.',
+  phone: '+91 97655 28013',
+  whatsappNumber: '+919765528013',
+  email: 'kkinteriordesign37@gmail.com',
+  address: '15, 2nd Floor, SK Open Mall, Near BYK Signal, College Road, Nashik, Maharashtra',
   instagramUrl: '',
   pinterestUrl: '',
   facebookUrl: '',
   youtubeUrl: '',
   otherSocialLabel: '',
   otherSocialUrl: '',
-  seoTitle: 'KK Interiors & Designs | Quiet Luxury & Architectural Interiors',
+  seoTitle: 'KK Interior Design Studio | Quiet Luxury & Architectural Interiors',
   seoDescription:
-    'KK Interiors & Designs creates thoughtful, bespoke interiors and architectural living spaces grounded in quiet luxury, natural materials, and timeless design.',
-  studioIntro: '',
+    'KK Interior Design Studio crafts bespoke residential and commercial sanctuaries in Nashik and across Maharashtra, guided by founders Koyal Garud and Kunal Garud with over 10 years of mastery.',
+  studioIntro:
+    'Founded by interior designers Koyal Garud and Kunal Garud, KK Interior Design Studio is a Nashik-based interior design firm with over 10 years of practice and more than 100 completed residential and commercial projects.',
   businessHours: '',
-  whatsappEnabled: false,
+  whatsappEnabled: true,
   updated_at: new Date().toISOString(),
 };
 
@@ -38,6 +39,7 @@ const getLocalSettings = (): SiteSettings => {
     // Sanitize any residual placeholder text from local cache
     if (parsed.phone && parsed.phone.includes('Placeholder')) parsed.phone = '';
     if (parsed.address && parsed.address.includes('Verify')) parsed.address = '';
+    if (parsed.email === 'inquiries@kkinterior.co') parsed.email = defaultSiteSettings.email;
     if (parsed.businessHours && parsed.businessHours.includes('Monday')) parsed.businessHours = '';
     return { ...defaultSiteSettings, ...parsed };
   } catch {
@@ -80,8 +82,11 @@ export const getSiteSettings = async (): Promise<SiteSettings> => {
           websiteUrl: data.website_url || defaultSiteSettings.websiteUrl,
           tagline: data.tagline || defaultSiteSettings.tagline,
           phone: data.phone || defaultSiteSettings.phone,
-          whatsappNumber: data.whatsapp_number || '',
-          email: data.email || defaultSiteSettings.email,
+          whatsappNumber: data.whatsapp_number || defaultSiteSettings.whatsappNumber,
+          email:
+            data.email && data.email !== 'inquiries@kkinterior.co'
+              ? data.email
+              : defaultSiteSettings.email,
           address: data.address || defaultSiteSettings.address,
           instagramUrl: data.instagram_url || '',
           pinterestUrl: data.pinterest_url || '',
@@ -92,7 +97,10 @@ export const getSiteSettings = async (): Promise<SiteSettings> => {
           seoTitle: data.seo_title || defaultSiteSettings.seoTitle,
           seoDescription: data.seo_description || defaultSiteSettings.seoDescription,
           studioIntro: data.studio_intro || defaultSiteSettings.studioIntro,
-          businessHours: data.business_hours || defaultSiteSettings.businessHours,
+          businessHours:
+            data.business_hours && !data.business_hours.includes('Monday')
+              ? data.business_hours
+              : '',
           whatsappEnabled: data.whatsapp_enabled ?? true,
           updated_at: data.updated_at || new Date().toISOString(),
         };

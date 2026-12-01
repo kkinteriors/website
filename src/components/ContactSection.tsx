@@ -28,9 +28,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     fullName: '',
     email: '',
     phone: '',
-    projectType: initialProjectType || 'Residential Interiors',
+    projectType: initialProjectType || 'Turnkey Project Execution',
     propertyLocation: '',
-    approximateBudget: '₹50L – ₹1 Cr',
+    approximateBudget: '₹25L – ₹50L',
     projectTimeline: 'Within 3 Months',
     message: '',
   });
@@ -61,17 +61,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
 
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Please provide your phone or mobile number.';
+      newErrors.phone = 'Please provide your contact number.';
     } else if (!/^[\d\s+\-()]{8,18}$/.test(formData.phone)) {
       newErrors.phone = 'Please enter a valid phone number format.';
     }
 
     if (!formData.propertyLocation.trim()) {
-      newErrors.propertyLocation = 'Please state your property city or neighborhood.';
+      newErrors.propertyLocation = 'Please provide property city or location.';
     }
 
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      newErrors.message = 'Please share a brief summary of your spatial requirements (minimum 10 characters).';
+      newErrors.message = 'Please share a brief summary of your project requirements (min 10 characters).';
     }
 
     setErrors(newErrors);
@@ -81,7 +81,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Spam protection check (honeypot field & minimum human interaction dwell time)
     if (honeypot) {
       console.warn('Spam detected via honeypot.');
       return;
@@ -124,9 +123,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       fullName: '',
       email: '',
       phone: '',
-      projectType: 'Residential Interiors',
+      projectType: 'Turnkey Project Execution',
       propertyLocation: '',
-      approximateBudget: '₹50L – ₹1 Cr',
+      approximateBudget: '₹25L – ₹50L',
       projectTimeline: 'Within 3 Months',
       message: '',
     });
@@ -136,55 +135,66 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSubmittedRecord(null);
   };
 
+  const studioPhone = settings.phone || '+91 97655 28013';
+  const studioEmail = settings.email || 'kkinteriordesign37@gmail.com';
+  const studioAddress =
+    settings.address ||
+    '15, 2nd Floor, SK Open Mall, Near BYK Signal, College Road, Nashik, Maharashtra';
+
+  const whatsappUrl = buildWhatsAppUrl(
+    settings.whatsappNumber || '+919765528013',
+    'Hello KK Interior Design Studio, I would like to discuss an interior project.'
+  );
+
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-[#FAF8F5] text-[#26201C] relative overflow-hidden border-t border-[#DCD3C5]">
+    <section id="contact" className="py-24 sm:py-32 bg-[#F5F1E9] text-[#29231F] relative overflow-hidden border-t border-[#E8DFD1]">
       <div className="absolute inset-0 bg-plaster opacity-50 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="relative w-full px-6 sm:px-12 lg:px-20 xl:px-24">
         {/* Section Header */}
-        <div className="max-w-2xl mb-14 md:mb-18">
-          <div className="flex items-center space-x-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#686F58] mb-3 font-medium">
-            <span className="w-5 h-px bg-[#B46B4E]" />
-            <span>Section 07 &bull; Initiate Dialogue</span>
+        <div className="max-w-3xl mb-14 md:mb-18">
+          <div className="flex items-center space-x-2.5 text-xs tracking-[0.24em] uppercase font-sans text-[#72563F] mb-3 font-semibold">
+            <span className="w-6 h-px bg-[#72563F]" />
+            <span>Section 07 &bull; Direct Consultation</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#26201C] leading-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#29231F] leading-tight">
             Start a conversation about your space.
           </h2>
 
-          <p className="mt-3 font-sans text-sm sm:text-base text-[#26201C]/75 font-light leading-relaxed">
-            Tell us about your property, your spatial brief, and the living environment you want to shape.
+          <p className="mt-3 font-sans text-sm sm:text-base text-[#29231F]/80 font-light leading-relaxed">
+            Connect directly with founders Koyal Garud and Kunal Garud to discuss turnkey execution, design consultancy, or residential and commercial projects.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Architectural Enquiry Form */}
-          <div className="lg:col-span-7 bg-white border border-[#DCD3C5] p-7 sm:p-10 shadow-sm rounded-xs">
+          <div className="lg:col-span-7 bg-white border border-[#E8DFD1] p-7 sm:p-10 shadow-xs rounded-xs">
             {status === 'submitted' && submittedRecord ? (
               <div className="space-y-5 py-4 animate-fadeIn">
-                <div className="w-10 h-10 bg-[#26201C] text-[#FAF8F5] flex items-center justify-center rounded-none mb-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#B46B4E]" />
+                <div className="w-10 h-10 bg-[#72563F] text-[#F5F1E9] flex items-center justify-center rounded-none mb-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#F5F1E9]" />
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-2xl text-[#26201C] font-normal">
+                  <h3 className="font-serif text-2xl text-[#29231F] font-normal">
                     Thank you, {submittedRecord.fullName}.
                   </h3>
-                  <span className="text-[10px] font-mono tracking-wider uppercase bg-[#B46B4E]/15 text-[#26201C] px-2 py-0.5 border border-[#B46B4E]/30 rounded-2xs">
+                  <span className="text-[10px] font-mono tracking-wider uppercase bg-[#E8DFD1] text-[#29231F] px-2 py-0.5 border border-[#A68B62]/40 rounded-2xs">
                     ID: {submittedRecord.id.substring(0, 10)}
                   </span>
                 </div>
 
-                <p className="font-sans text-xs sm:text-sm text-[#26201C]/80 leading-relaxed font-light">
-                  Your project enquiry has been recorded in our database under status <span className="text-[#B46B4E] font-medium">&ldquo;{submittedRecord.status}&rdquo;</span>. Our studio team will review your requirements for <strong>{submittedRecord.propertyLocation}</strong> and be in touch within 24 to 48 hours.
+                <p className="font-sans text-xs sm:text-sm text-[#29231F]/80 leading-relaxed font-light">
+                  Your project enquiry has been securely recorded. Our studio team will review your requirements for <strong>{submittedRecord.propertyLocation}</strong> and get in touch within 24 to 48 hours.
                 </p>
 
                 {/* Structured Dossier Summary */}
-                <div className="bg-[#FAF8F5] border-l-2 border-[#B46B4E] p-3.5 text-xs font-sans space-y-1 text-[#26201C]/85">
+                <div className="bg-[#F5F1E9] border-l-2 border-[#72563F] p-4 text-xs font-sans space-y-1 text-[#29231F]/85">
                   <div><strong>Reference ID:</strong> <span className="font-mono">{submittedRecord.id}</span></div>
-                  <div><strong>Project Type:</strong> {submittedRecord.projectType}</div>
+                  <div><strong>Service Scope:</strong> {submittedRecord.projectType}</div>
                   <div><strong>Location:</strong> {submittedRecord.propertyLocation}</div>
-                  <div><strong>Approx. Budget:</strong> {submittedRecord.approximateBudget}</div>
+                  <div><strong>Budget:</strong> {submittedRecord.approximateBudget}</div>
                   <div><strong>Timeline:</strong> {submittedRecord.projectTimeline}</div>
                   <div><strong>Contact:</strong> {submittedRecord.email} &bull; {submittedRecord.phone}</div>
                 </div>
@@ -193,7 +203,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center space-x-1.5 text-xs tracking-wider uppercase font-sans text-[#26201C] border-b border-[#26201C]/40 pb-0.5 hover:text-[#B46B4E] transition-colors"
+                    className="inline-flex items-center space-x-1.5 text-xs tracking-wider uppercase font-sans text-[#72563F] border-b border-[#72563F]/40 pb-0.5 hover:text-[#29231F] transition-colors"
                   >
                     <span>Submit another inquiry</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -229,8 +239,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 {/* Full Name */}
                 <div>
-                  <label htmlFor="fullName" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                    Full Name <span className="text-[#B46B4E]">*</span>
+                  <label htmlFor="fullName" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                    Full Name <span className="text-[#A68B62]">*</span>
                   </label>
                   <input
                     type="text"
@@ -241,8 +251,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                     }}
                     placeholder="Enter your full name"
-                    className={`w-full px-3.5 py-2.5 bg-[#FAF8F5] border text-sm text-[#26201C] font-sans placeholder-[#26201C]/40 focus:outline-none transition-colors rounded-xs ${
-                      errors.fullName ? 'border-red-600 focus:border-red-600' : 'border-[#DCD3C5] focus:border-[#B46B4E]'
+                    className={`w-full px-4 py-2.5 bg-[#F5F1E9]/40 border text-sm text-[#29231F] font-sans placeholder-[#29231F]/40 focus:outline-none transition-colors rounded-xs ${
+                      errors.fullName ? 'border-red-600 focus:border-red-600' : 'border-[#E8DFD1] focus:border-[#72563F]'
                     }`}
                   />
                   {errors.fullName && (
@@ -256,8 +266,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 {/* Email & Phone Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="email" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                      Email Address <span className="text-[#B46B4E]">*</span>
+                    <label htmlFor="email" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                      Email Address <span className="text-[#A68B62]">*</span>
                     </label>
                     <input
                       type="email"
@@ -268,8 +278,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         if (errors.email) setErrors({ ...errors, email: undefined });
                       }}
                       placeholder="e.g. name@domain.com"
-                      className={`w-full px-3.5 py-2.5 bg-[#FAF8F5] border text-sm text-[#26201C] font-sans placeholder-[#26201C]/40 focus:outline-none transition-colors rounded-xs ${
-                        errors.email ? 'border-red-600 focus:border-red-600' : 'border-[#DCD3C5] focus:border-[#B46B4E]'
+                      className={`w-full px-4 py-2.5 bg-[#F5F1E9]/40 border text-sm text-[#29231F] font-sans placeholder-[#29231F]/40 focus:outline-none transition-colors rounded-xs ${
+                        errors.email ? 'border-red-600 focus:border-red-600' : 'border-[#E8DFD1] focus:border-[#72563F]'
                       }`}
                     />
                     {errors.email && (
@@ -281,8 +291,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                      Phone Number <span className="text-[#B46B4E]">*</span>
+                    <label htmlFor="phone" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                      Phone Number <span className="text-[#A68B62]">*</span>
                     </label>
                     <input
                       type="tel"
@@ -292,9 +302,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         setFormData({ ...formData, phone: e.target.value });
                         if (errors.phone) setErrors({ ...errors, phone: undefined });
                       }}
-                      placeholder="+91 98765 43210"
-                      className={`w-full px-3.5 py-2.5 bg-[#FAF8F5] border text-sm text-[#26201C] font-sans placeholder-[#26201C]/40 focus:outline-none transition-colors rounded-xs ${
-                        errors.phone ? 'border-red-600 focus:border-red-600' : 'border-[#DCD3C5] focus:border-[#B46B4E]'
+                      placeholder="+91 97655 28013"
+                      className={`w-full px-4 py-2.5 bg-[#F5F1E9]/40 border text-sm text-[#29231F] font-sans placeholder-[#29231F]/40 focus:outline-none transition-colors rounded-xs ${
+                        errors.phone ? 'border-red-600 focus:border-red-600' : 'border-[#E8DFD1] focus:border-[#72563F]'
                       }`}
                     />
                     {errors.phone && (
@@ -306,30 +316,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Project Type & Location */}
+                {/* Project Scope & Location */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="projectType" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                      Project Type
+                    <label htmlFor="projectType" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                      Service Scope
                     </label>
                     <select
                       id="projectType"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#DCD3C5] text-sm text-[#26201C] font-sans focus:outline-none focus:border-[#B46B4E] rounded-xs"
+                      className="w-full px-4 py-2.5 bg-[#F5F1E9]/40 border border-[#E8DFD1] text-sm text-[#29231F] font-sans focus:outline-none focus:border-[#72563F] rounded-xs"
                     >
-                      <option value="Residential Interiors">Residential Interiors</option>
-                      <option value="Living & Dining Spaces">Living &amp; Dining Spaces</option>
-                      <option value="Master Bedroom Suites">Master Bedroom Suites</option>
-                      <option value="Penthouse Architecture">Penthouse Architecture</option>
-                      <option value="Bespoke Architectural Millwork">Bespoke Architectural Millwork</option>
-                      <option value="Commercial / Boutique Studio">Commercial / Boutique Studio</option>
+                      <option value="Turnkey Project Execution">Turnkey Project Execution</option>
+                      <option value="Consultancy with Drawings">Consultancy with Drawings</option>
+                      <option value="Consultancy with Supervision">Consultancy with Supervision</option>
+                      <option value="Residential Interior Architecture">Residential Interior Architecture</option>
+                      <option value="Commercial & Salon Interiors">Commercial &amp; Salon Interiors</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="propertyLocation" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                      Property Location <span className="text-[#B46B4E]">*</span>
+                    <label htmlFor="propertyLocation" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                      Property Location <span className="text-[#A68B62]">*</span>
                     </label>
                     <input
                       type="text"
@@ -339,9 +348,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         setFormData({ ...formData, propertyLocation: e.target.value });
                         if (errors.propertyLocation) setErrors({ ...errors, propertyLocation: undefined });
                       }}
-                      placeholder="e.g. South Delhi, Gurgaon, Mumbai"
-                      className={`w-full px-3.5 py-2.5 bg-[#FAF8F5] border text-sm text-[#26201C] font-sans placeholder-[#26201C]/40 focus:outline-none transition-colors rounded-xs ${
-                        errors.propertyLocation ? 'border-red-600 focus:border-red-600' : 'border-[#DCD3C5] focus:border-[#B46B4E]'
+                      placeholder="e.g. Nashik, Thane, Kalyan, Mumbai"
+                      className={`w-full px-4 py-2.5 bg-[#F5F1E9]/40 border text-sm text-[#29231F] font-sans placeholder-[#29231F]/40 focus:outline-none transition-colors rounded-xs ${
+                        errors.propertyLocation ? 'border-red-600 focus:border-red-600' : 'border-[#E8DFD1] focus:border-[#72563F]'
                       }`}
                     />
                     {errors.propertyLocation && (
@@ -356,45 +365,45 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 {/* Budget & Timeline */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="approximateBudget" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
+                    <label htmlFor="approximateBudget" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
                       Approximate Budget
                     </label>
                     <select
                       id="approximateBudget"
                       value={formData.approximateBudget}
                       onChange={(e) => setFormData({ ...formData, approximateBudget: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#DCD3C5] text-sm text-[#26201C] font-sans focus:outline-none focus:border-[#B46B4E] rounded-xs"
+                      className="w-full px-4 py-2.5 bg-[#F5F1E9]/40 border border-[#E8DFD1] text-sm text-[#29231F] font-sans focus:outline-none focus:border-[#72563F] rounded-xs"
                     >
-                      <option value="₹25L – ₹50L">₹25L – ₹50L</option>
-                      <option value="₹50L – ₹1 Cr">₹50L – ₹1 Cr</option>
-                      <option value="₹1 Cr – ₹2.5 Cr">₹1 Cr – ₹2.5 Cr</option>
-                      <option value="Above ₹2.5 Cr">Above ₹2.5 Cr</option>
+                      <option value="₹15L – ₹30L">₹15L – ₹30L</option>
+                      <option value="₹30L – ₹60L">₹30L – ₹60L</option>
+                      <option value="₹60L – ₹1.2 Cr">₹60L – ₹1.2 Cr</option>
+                      <option value="Above ₹1.2 Cr">Above ₹1.2 Cr</option>
                       <option value="Custom / Undetermined">Custom / Undetermined</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="projectTimeline" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
+                    <label htmlFor="projectTimeline" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
                       Expected Timeline
                     </label>
                     <select
                       id="projectTimeline"
                       value={formData.projectTimeline}
                       onChange={(e) => setFormData({ ...formData, projectTimeline: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#DCD3C5] text-sm text-[#26201C] font-sans focus:outline-none focus:border-[#B46B4E] rounded-xs"
+                      className="w-full px-4 py-2.5 bg-[#F5F1E9]/40 border border-[#E8DFD1] text-sm text-[#29231F] font-sans focus:outline-none focus:border-[#72563F] rounded-xs"
                     >
-                      <option value="Immediate / Ready for site">Immediate / Ready for site</option>
-                      <option value="Within 3 Months">Within 3 Months</option>
-                      <option value="3 to 6 Months">3 to 6 Months</option>
-                      <option value="Early Planning / Under Construction">Early Planning / Under Construction</option>
+                      <option value="Immediate / Site Ready">Immediate / Site Ready</option>
+                      <option value="Within 1–2 Months">Within 1–2 Months</option>
+                      <option value="Within 3–6 Months">Within 3–6 Months</option>
+                      <option value="Under Civil Construction">Under Civil Construction</option>
                     </select>
                   </div>
                 </div>
 
                 {/* Message / Requirements */}
                 <div>
-                  <label htmlFor="message" className="block text-xs uppercase font-sans tracking-wider text-[#686F58] font-medium mb-1.5">
-                    Spatial Brief &amp; Requirements <span className="text-[#B46B4E]">*</span>
+                  <label htmlFor="message" className="block text-xs uppercase font-sans tracking-wider text-[#72563F] font-semibold mb-1.5">
+                    Spatial Brief &amp; Requirements <span className="text-[#A68B62]">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -404,9 +413,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       setFormData({ ...formData, message: e.target.value });
                       if (errors.message) setErrors({ ...errors, message: undefined });
                     }}
-                    placeholder="Tell us about the space, room layout, lifestyle preferences, and specific requirements..."
-                    className={`w-full px-3.5 py-2.5 bg-[#FAF8F5] border text-sm text-[#26201C] font-sans placeholder-[#26201C]/40 focus:outline-none transition-colors rounded-xs ${
-                      errors.message ? 'border-red-600 focus:border-red-600' : 'border-[#DCD3C5] focus:border-[#B46B4E]'
+                    placeholder="Tell us about your space, carpet area, lifestyle, specific room requirements, and design preferences..."
+                    className={`w-full px-4 py-2.5 bg-[#F5F1E9]/40 border text-sm text-[#29231F] font-sans placeholder-[#29231F]/40 focus:outline-none transition-colors rounded-xs ${
+                      errors.message ? 'border-red-600 focus:border-red-600' : 'border-[#E8DFD1] focus:border-[#72563F]'
                     }`}
                   />
                   {errors.message && (
@@ -422,10 +431,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-8 py-3.5 bg-[#26201C] text-[#FAF8F5] text-xs tracking-wider uppercase font-sans font-medium hover:bg-[#B46B4E] disabled:opacity-50 transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-[#B46B4E] rounded-xs shadow-xs"
+                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-8 py-3.5 bg-[#72563F] text-[#F5F1E9] text-xs tracking-wider uppercase font-sans font-semibold hover:bg-[#29231F] disabled:opacity-50 transition-all duration-300 focus:outline-none rounded-xs shadow-xs"
                   >
-                    <span>{status === 'submitting' ? 'Submitting Enquiry...' : 'Send Enquiry'}</span>
-                    <Send className="w-3.5 h-3.5 text-[#DCD3C5]" />
+                    <span>{status === 'submitting' ? 'Submitting Enquiry...' : 'Send Studio Enquiry'}</span>
+                    <Send className="w-3.5 h-3.5 text-[#E8DFD1]" />
                   </button>
                 </div>
               </form>
@@ -433,125 +442,105 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right Column: Studio Information & Consultation Protocol */}
-          <div className="lg:col-span-5 space-y-8 lg:pl-3">
+          <div className="lg:col-span-5 space-y-8 lg:pl-4">
             <div>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#26201C] font-light mb-3">
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#29231F] font-light mb-3">
                 Studio Engagements
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-[#26201C]/75 leading-relaxed font-light">
-                To maintain our uncompromising standard of craftsmanship and bespoke material detailing, KK Interiors &amp; Designs accepts a limited number of commissions each quarter.
+              <p className="font-sans text-xs sm:text-sm text-[#29231F]/80 leading-relaxed font-light">
+                To guarantee direct founder supervision, bespoke joinery precision, and uncompromising material provenance, KK Interior Design Studio handles every project with dedicated personal leadership.
               </p>
             </div>
 
             {/* Studio Contact Details */}
-            <div className="space-y-5 pt-5 border-t border-[#DCD3C5]">
+            <div className="space-y-5 pt-5 border-t border-[#E8DFD1]">
               <div className="flex items-start space-x-3.5">
-                <MapPin className="w-4 h-4 text-[#B46B4E] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#A68B62] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
+                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#72563F] font-semibold">
                     Studio Atelier
                   </span>
-                  <span className="font-serif text-sm sm:text-base text-[#26201C]">
-                    {settings.address && !settings.address.toLowerCase().includes('verify')
-                      ? settings.address
-                      : 'Studio consultations arranged by private appointment'}
+                  <span className="font-serif text-sm sm:text-base text-[#29231F] leading-snug block">
+                    {studioAddress}
                   </span>
-                  <p className="text-[11px] text-[#26201C]/60 font-sans mt-0.5">
-                    Consultations arranged by private appointment.
+                  <p className="text-[11px] text-[#29231F]/60 font-sans mt-0.5">
+                    Near BYK Signal, College Road, Nashik
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start space-x-3.5">
-                <Mail className="w-4 h-4 text-[#B46B4E] shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#A68B62] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
+                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#72563F] font-semibold">
                     Studio Inquiries
                   </span>
                   <a
-                    href={`mailto:${settings.email}`}
-                    className="font-serif text-sm sm:text-base text-[#26201C] hover:text-[#B46B4E] transition-colors"
+                    href={`mailto:${studioEmail}`}
+                    className="font-serif text-sm sm:text-base text-[#29231F] hover:text-[#72563F] transition-colors"
                   >
-                    {settings.email}
+                    {studioEmail}
                   </a>
-                  <p className="text-[11px] text-[#26201C]/60 font-sans mt-0.5">
+                  <p className="text-[11px] text-[#29231F]/60 font-sans mt-0.5">
                     Replies dispatched within 24 to 48 hours.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start space-x-3.5">
-                <Phone className="w-4 h-4 text-[#B46B4E] shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#A68B62] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
-                    Telephone
+                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#72563F] font-semibold">
+                    Direct Telephone
                   </span>
-                  {settings.phone &&
-                  !settings.phone.toLowerCase().includes('placeholder') &&
-                  !settings.phone.toLowerCase().includes('verify') &&
-                  settings.phone.trim().length >= 7 ? (
-                    <a
-                      href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                      className="font-serif text-sm sm:text-base text-[#26201C] hover:text-[#B46B4E] transition-colors"
-                    >
-                      {settings.phone}
-                    </a>
-                  ) : (
-                    <span className="font-sans text-xs sm:text-sm text-[#26201C]/70 italic">
-                      Direct telephone provided upon consultation request
-                    </span>
-                  )}
-                  <p className="text-[11px] text-[#26201C]/60 font-sans mt-0.5">
-                    Available during consultation hours.
+                  <a
+                    href={`tel:${studioPhone.replace(/\s+/g, '')}`}
+                    className="font-serif text-sm sm:text-base text-[#29231F] hover:text-[#72563F] transition-colors font-medium"
+                  >
+                    {studioPhone}
+                  </a>
+                  <p className="text-[11px] text-[#29231F]/60 font-sans mt-0.5">
+                    Direct Studio Telephone
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3.5">
-                <Clock className="w-4 h-4 text-[#B46B4E] shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-[10px] uppercase tracking-wider font-sans text-[#686F58] font-medium">
-                    Studio Hours
-                  </span>
-                  <span className="font-sans text-xs sm:text-sm text-[#26201C]">
-                    {settings.businessHours && !settings.businessHours.toLowerCase().includes('placeholder')
-                      ? settings.businessHours
-                      : 'By scheduled appointment'}
-                  </span>
-                </div>
-              </div>
-
-              {(() => {
-                const waUrl = settings.whatsappEnabled
-                  ? buildWhatsAppUrl(
-                      settings.whatsappNumber,
-                      'Hello KK Interiors & Designs, I would like to discuss an interior design project.'
-                    )
-                  : null;
-                if (!waUrl) return null;
-                return (
-                  <div className="pt-2">
-                    <a
-                      href={waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 bg-[#FAF8F5] hover:bg-[#26201C] text-[#26201C] hover:text-[#FAF8F5] border border-[#DCD3C5] hover:border-[#26201C] text-xs tracking-wider uppercase font-sans font-medium transition-all duration-300 rounded-xs shadow-2xs"
-                    >
-                      <MessageCircle className="w-4 h-4 text-[#B46B4E]" />
-                      <span>Direct WhatsApp Message</span>
-                    </a>
+              {settings.businessHours && (
+                <div className="flex items-start space-x-3.5">
+                  <Clock className="w-4 h-4 text-[#A68B62] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider font-sans text-[#72563F] font-semibold">
+                      Studio Hours
+                    </span>
+                    <span className="font-sans text-xs sm:text-sm text-[#29231F]">
+                      {settings.businessHours}
+                    </span>
                   </div>
-                );
-              })()}
+                </div>
+              )}
+
+              {whatsappUrl && (
+                <div className="pt-2">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 bg-[#72563F] text-[#F5F1E9] hover:bg-[#29231F] border border-[#72563F] text-xs tracking-wider uppercase font-sans font-medium transition-all duration-300 rounded-xs shadow-2xs"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#F5F1E9]" />
+                    <span>WhatsApp Direct Consultation</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Architectural Quote Card */}
-            <div className="p-5 bg-white border-l-2 border-[#B46B4E] border border-[#DCD3C5] rounded-xs shadow-2xs">
-              <p className="font-serif italic text-sm sm:text-base text-[#26201C]/90">
+            <div className="p-5 bg-white border-l-2 border-[#72563F] border border-[#E8DFD1] rounded-xs shadow-2xs">
+              <p className="font-serif italic text-sm sm:text-base text-[#29231F]">
                 &ldquo;Architecture and interiors are the backdrop to your everyday memories and daily rituals.&rdquo;
               </p>
-              <span className="block text-[10px] tracking-wider uppercase font-sans text-[#686F58] mt-2 font-medium">
-                KK Interiors &amp; Designs &bull; Studio Direction
+              <span className="block text-[10px] tracking-wider uppercase font-sans text-[#72563F] mt-2 font-semibold">
+                Koyal Garud &amp; Kunal Garud &bull; Founders &amp; Interior Designers
               </span>
             </div>
           </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getPublishedServices } from '../services/servicesService';
 import { studioServices } from '../data/servicesData';
 import type { Service } from '../types';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
@@ -22,7 +22,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             setServicesList(live);
             setActiveServiceId(live[0].id);
           } else {
-            // Graceful studio practice fallback using standard architectural disciplines
             setServicesList(studioServices);
             setActiveServiceId(studioServices[0].id);
           }
@@ -55,32 +54,32 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section
       id="services"
-      className="py-24 sm:py-32 bg-[#1F1B18] text-[#FAF8F5] relative overflow-hidden transition-colors duration-700"
+      className="py-24 sm:py-32 bg-[#F5F1E9] text-[#29231F] relative overflow-hidden"
     >
-      {/* Background Subtle Plaster Texture for Dark Section */}
-      <div className="absolute inset-0 bg-plaster-dark opacity-40 pointer-events-none" />
+      {/* Background Subtle Plaster Grain */}
+      <div className="absolute inset-0 bg-plaster opacity-60 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Editorial Section Header (Reference 2 Dark Monograph Style) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-18 pb-6 border-b border-[#FAF8F5]/15">
-          <div>
-            <div className="flex items-center space-x-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#BAA27E] mb-3">
-              <span className="w-5 h-px bg-[#B46B4E]" />
-              <span>Section 02 &bull; Architectural Disciplines</span>
+      <div className="relative w-full px-6 sm:px-12 lg:px-20 xl:px-24">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-18 pb-6 border-b border-[#E8DFD1]">
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#72563F] font-semibold">
+              <span className="w-6 h-px bg-[#72563F]" />
+              <span>Section 02 &bull; Core Services &bull; Official PDF Profile</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF8F5] leading-tight">
-              We breathe life into design through structural clarity.
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#29231F] leading-tight">
+              Comprehensive interior solutions from blueprints to turnkey handover.
             </h2>
           </div>
-          <p className="mt-4 md:mt-0 font-sans text-xs sm:text-sm text-[#FAF8F5]/70 max-w-md font-light leading-relaxed">
-            From comprehensive residential masterplans to bespoke joinery, every commission is executed with meticulous architectural rigour.
+          <p className="mt-4 md:mt-0 font-sans text-xs sm:text-sm text-[#29231F]/75 max-w-md font-light leading-relaxed">
+            Whether you need precision working drawings, expert site supervision, or complete turnkey contracting with material guarantees, our studio provides clear, transparent execution.
           </p>
         </div>
 
-        {/* Desktop Editorial Monograph: Left Index + Right Live Viewport */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Numbered Discipline Selectors (Ref 2 signature style: 01, 02, 03, 04) */}
-          <div className="lg:col-span-5 divide-y divide-[#FAF8F5]/10 border-y border-[#FAF8F5]/10">
+        {/* Desktop Editorial Layout: Left List + Right Active Service Dossier */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          {/* Left Column: Numbered Service Selectors */}
+          <div className="lg:col-span-5 divide-y divide-[#E8DFD1] border-y border-[#E8DFD1] bg-white/60 rounded-xs">
             {displayList.map((service: Service) => {
               const isActive = service.id === activeServiceId;
 
@@ -89,170 +88,136 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   key={service.id}
                   type="button"
                   onClick={() => setActiveServiceId(service.id)}
-                  className={`w-full text-left py-6 px-5 transition-all duration-300 flex items-baseline justify-between group ${
+                  className={`w-full text-left py-6 px-6 transition-all duration-300 flex items-baseline justify-between group ${
                     isActive
-                      ? 'bg-[#29231F] border-l-2 border-[#B46B4E] pl-6 text-white'
-                      : 'hover:bg-[#29231F]/50 border-l-2 border-transparent text-[#FAF8F5]/75 hover:text-white'
+                      ? 'bg-white border-l-4 border-[#72563F] pl-6 text-[#29231F] shadow-2xs'
+                      : 'hover:bg-white/80 border-l-4 border-transparent text-[#29231F]/70 hover:text-[#29231F]'
                   }`}
                 >
                   <div className="space-y-1.5 pr-4">
-                    <span className="font-mono text-xs text-[#BAA27E] tracking-wider">
+                    <span className="font-mono text-xs text-[#A68B62] font-semibold tracking-wider">
                       {service.number}
                     </span>
-                    <h3 className="font-serif text-xl xl:text-2xl font-normal group-hover:text-[#BAA27E] transition-colors">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug">
                       {service.title}
                     </h3>
-                    <p className="text-xs text-[#FAF8F5]/60 font-sans line-clamp-1 font-light">
+                    <p className="text-xs font-sans line-clamp-1 text-[#29231F]/60 font-light">
                       {service.tagline}
                     </p>
                   </div>
-
-                  <span
-                    className={`text-xs font-mono transition-transform duration-300 shrink-0 ${
+                  <ArrowUpRight
+                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
                       isActive
-                        ? 'translate-x-1 text-[#B46B4E]'
-                        : 'opacity-0 group-hover:opacity-100 text-[#FAF8F5]/40'
+                        ? 'text-[#72563F] translate-x-1 -translate-y-1'
+                        : 'text-[#A68B62]/60 group-hover:text-[#72563F] group-hover:translate-x-0.5'
                     }`}
-                  >
-                    &rarr;
-                  </span>
+                  />
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Live Service Showcase Dossier */}
-          {activeService && (
-            <div className="lg:col-span-7 bg-[#29231F] border border-[#FAF8F5]/15 p-8 xl:p-10 space-y-6 shadow-xl rounded-xs">
-              {activeService.image && (
-                <div className="relative h-72 xl:h-80 overflow-hidden bg-black/40 border border-[#FAF8F5]/10 rounded-xs">
-                  <img
-                    key={activeService.id}
-                    src={activeService.image}
-                    alt={activeService.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover filter brightness-[0.95] contrast-[1.05] transition-opacity duration-500 ease-in-out"
-                  />
-                  <div className="absolute top-4 left-4 bg-[#1F1B18]/90 backdrop-blur-xs px-3 py-1 border border-[#FAF8F5]/15 text-[10px] uppercase tracking-wider font-mono text-[#BAA27E]">
-                    Discipline {activeService.number}
-                  </div>
-                </div>
-              )}
+          {/* Right Column: Active Service Visual Showcase & Scope Deliverables */}
+          <div className="lg:col-span-7 bg-white border border-[#E8DFD1] p-8 sm:p-10 shadow-xs rounded-xs space-y-8 animate-fadeIn">
+            {/* Real Interior Photograph */}
+            <div className="relative h-72 sm:h-96 w-full overflow-hidden bg-[#E8DFD1] rounded-xs border border-[#E8DFD1]">
+              <img
+                src={activeService.image}
+                alt={activeService.title}
+                className="w-full h-full object-cover object-center filter brightness-[0.98] hover:scale-101 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute top-4 left-4 bg-[#F5F1E9]/95 backdrop-blur-xs px-3 py-1 border border-[#E8DFD1] text-[10px] uppercase font-sans tracking-widest text-[#72563F] font-semibold">
+                Service Discipline &bull; {activeService.number}
+              </div>
+            </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-wider font-sans text-[#BAA27E] font-medium">
-                    {activeService.tagline}
-                  </span>
-                  {activeService.startingPrice && (
-                    <span className="text-xs font-mono text-[#B46B4E] uppercase tracking-wider">
-                      {activeService.startingPrice}
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-serif text-3xl text-[#FAF8F5] font-normal">
+            {/* Service Details & PDF Scope Deliverables */}
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#29231F]">
                   {activeService.title}
                 </h3>
-                <p className="font-sans text-sm text-[#FAF8F5]/80 font-light leading-relaxed">
-                  {activeService.description}
+                <p className="font-serif italic text-sm text-[#72563F] mt-1">
+                  {activeService.tagline}
                 </p>
               </div>
 
-              {/* Scope Inclusions Checklist */}
-              {activeService.scopeItems && activeService.scopeItems.length > 0 && (
-                <div className="pt-4 border-t border-[#FAF8F5]/10 space-y-3">
-                  <span className="text-[10px] uppercase tracking-wider font-sans text-[#BAA27E] font-medium block">
-                    Scope of Engagement
-                  </span>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {activeService.scopeItems.map((item, idx) => (
-                      <li key={idx} className="flex items-start space-x-2 text-xs text-[#FAF8F5]/85">
-                        <Check className="w-3.5 h-3.5 text-[#B46B4E] mt-0.5 shrink-0" />
-                        <span className="font-light">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <p className="text-sm font-sans text-[#29231F]/80 leading-relaxed font-light">
+                {activeService.description}
+              </p>
 
-              {/* Consultation Inquiry Link */}
-              <div className="pt-4 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              {/* Scope Checklist from PDF */}
+              <div className="pt-2">
+                <h4 className="text-xs font-sans uppercase tracking-[0.2em] text-[#72563F] font-semibold mb-3">
+                  Key Scope &amp; Deliverables
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeService.scopeItems.map((item: string) => (
+                    <div key={item} className="flex items-start space-x-2.5 text-xs text-[#29231F]/85 font-sans">
+                      <CheckCircle2 className="w-4 h-4 text-[#72563F] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div className="pt-4 border-t border-[#E8DFD1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span className="text-xs font-sans text-[#29231F]/60">
+                  Fixed pricing and milestone schedules tailored to your floorplan.
+                </span>
                 <button
                   type="button"
                   onClick={() => onSelectService(activeService.title)}
-                  className="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-[#FAF8F5] text-[#1F1B18] hover:bg-[#B46B4E] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-sans font-medium transition-all duration-300 rounded-xs shadow-xs"
+                  className="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-[#72563F] hover:bg-[#29231F] text-[#F5F1E9] text-xs uppercase tracking-widest font-sans font-medium transition-colors rounded-xs shadow-xs"
                 >
-                  <span>Inquire Regarding Discipline</span>
+                  <span>Enquire for This Service</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
-                <span className="text-[11px] font-sans text-[#FAF8F5]/50 italic">
-                  Custom scope calibrated to your spatial scale
-                </span>
               </div>
             </div>
-          )}
+          </div>
         </div>
 
-        {/* Mobile / Tablet Accordion Cards Layout */}
+        {/* Mobile View: Stacked Service Accordion Cards */}
         <div className="lg:hidden space-y-6">
           {displayList.map((service: Service) => (
-            <article
+            <div
               key={service.id}
-              className="bg-[#29231F] border border-[#FAF8F5]/15 p-6 space-y-4 rounded-xs"
+              className="bg-white border border-[#E8DFD1] p-6 space-y-4 rounded-xs shadow-2xs"
             >
-              {service.image && (
-                <div className="relative h-56 overflow-hidden bg-black/40 border border-[#FAF8F5]/10 rounded-xs">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-2.5 left-2.5 text-[10px] font-mono bg-[#1F1B18]/90 text-[#BAA27E] px-2 py-0.5 border border-[#FAF8F5]/10">
-                    {service.number}
-                  </span>
-                </div>
-              )}
-
-              <div>
-                <span className="text-[10px] uppercase tracking-wider font-sans text-[#BAA27E] font-medium">
-                  {service.tagline}
-                </span>
-                <h3 className="font-serif text-2xl text-[#FAF8F5] mt-1 font-normal">
-                  {service.title}
-                </h3>
-                {service.startingPrice && (
-                  <p className="text-[11px] font-mono text-[#B46B4E] uppercase tracking-wider mt-1">
-                    {service.startingPrice}
-                  </p>
-                )}
-                <p className="font-sans text-xs sm:text-sm text-[#FAF8F5]/80 font-light mt-2 leading-relaxed">
-                  {service.description}
-                </p>
+              <div className="relative h-56 w-full overflow-hidden bg-[#E8DFD1] rounded-xs">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover"
+                />
               </div>
-
-              {service.scopeItems && service.scopeItems.length > 0 && (
-                <ul className="space-y-1.5 pt-2 border-t border-[#FAF8F5]/10">
-                  {service.scopeItems.slice(0, 3).map((item, idx) => (
-                    <li key={idx} className="flex items-start space-x-2 text-xs text-[#FAF8F5]/80">
-                      <Check className="w-3.5 h-3.5 text-[#B46B4E] mt-0.5 shrink-0" />
-                      <span className="font-light">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="pt-3 border-t border-[#FAF8F5]/10">
-                <button
-                  type="button"
-                  onClick={() => onSelectService(service.title)}
-                  className="inline-flex items-center space-x-1.5 text-xs tracking-wider uppercase font-sans text-[#FAF8F5] hover:text-[#B46B4E] font-medium transition-colors"
-                >
-                  <span>Inquire Regarding Discipline</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B46B4E]" />
-                </button>
+              <div className="space-y-1">
+                <span className="font-mono text-xs text-[#A68B62] font-semibold">{service.number}</span>
+                <h3 className="font-serif text-2xl text-[#29231F]">{service.title}</h3>
+                <p className="font-serif italic text-xs text-[#72563F]">{service.tagline}</p>
               </div>
-            </article>
+              <p className="text-xs font-sans text-[#29231F]/80 leading-relaxed font-light">
+                {service.description}
+              </p>
+              <div className="space-y-2 pt-2">
+                {service.scopeItems.slice(0, 3).map((item) => (
+                  <div key={item} className="flex items-start space-x-2 text-xs text-[#29231F]/80">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#72563F] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectService(service.title)}
+                className="w-full mt-2 py-3 bg-[#72563F] text-[#F5F1E9] text-xs uppercase tracking-widest font-sans font-medium flex items-center justify-center space-x-2 rounded-xs"
+              >
+                <span>Request Service Details</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           ))}
         </div>
       </div>

@@ -16,6 +16,7 @@ import { AdminLogin } from './admin/AdminLogin';
 import { getStoredAdminUser, verifyAdminSession } from './services/authService';
 import { getPublishedProjects } from './services/projectsService';
 import { defaultSiteSettings, getSiteSettings } from './services/settingsService';
+import { isSupabaseConfigured } from './lib/supabase';
 import type { Project, AdminUser, SiteSettings } from './types';
 
 type EntrancePhase = 'idle' | 'opening' | 'entered';
@@ -23,7 +24,11 @@ type EntrancePhase = 'idle' | 'opening' | 'entered';
 export function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname);
   const [adminUser, setAdminUser] = useState<AdminUser | null>(() => getStoredAdminUser());
-  const [liveProjects, setLiveProjects] = useState<Project[]>(portfolioProjects);
+  const [liveProjects, setLiveProjects] = useState<Project[]>(() =>
+    isSupabaseConfigured() ? [] : portfolioProjects
+  );
+  const [projectsLoaded, setProjectsLoaded] = useState<boolean>(() => !isSupabaseConfigured());
+  const [projectsError, setProjectsError] = useState<string | null>(null);
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(defaultSiteSettings);
 
   useEffect(() => {
@@ -39,21 +44,53 @@ export function App() {
   useEffect(() => {
     let active = true;
     const loadPublicData = async () => {
-      const [projs, settings] = await Promise.all([getPublishedProjects(), getSiteSettings()]);
-      if (!active) return;
-      if (projs) setLiveProjects(projs);
-      setSiteSettings(settings);
+      try {
+        const [projsRes, settingsRes] = await Promise.allSettled([
+          getPublishedProjects(),
+          getSiteSettings(),
+        ]);
+        if (!active) return;
+
+        if (projsRes.status === 'fulfilled') {
+          setLiveProjects(projsRes.value);
+          setProjectsError(null);
+        } else {
+          setLiveProjects([]);
+          setProjectsError(
+            projsRes.reason instanceof Error
+              ? projsRes.reason.message
+              : 'Unable to load published portfolio projects.'
+          );
+        }
+
+        if (settingsRes.status === 'fulfilled') {
+          setSiteSettings(settingsRes.value);
+        }
+      } finally {
+        if (active) setProjectsLoaded(true);
+      }
     };
 
     loadPublicData();
 
     const handleProjectsUpdated = () => {
-      getPublishedProjects().then((projs) => {
-        if (projs) setLiveProjects(projs);
-      });
+      getPublishedProjects()
+        .then((projs) => {
+          if (!active) return;
+          setLiveProjects(projs);
+          setProjectsError(null);
+          setProjectsLoaded(true);
+        })
+        .catch((err: any) => {
+          if (!active) return;
+          setProjectsError(err?.message || 'Unable to load published portfolio projects.');
+          setProjectsLoaded(true);
+        });
     };
     const handleSettingsUpdated = () => {
-      getSiteSettings().then((s) => setSiteSettings(s));
+      getSiteSettings().then((s) => {
+        if (active) setSiteSettings(s);
+      });
     };
 
     window.addEventListener('kk_projects_updated', handleProjectsUpdated);
@@ -86,7 +123,7 @@ export function App() {
     }
   });
 
-  const [enquiryProjectType, setEnquiryProjectType] = useState<string>('Residential Interiors');
+  const [enquiryProjectType, setEnquiryProjectType] = useState<string>('Turnkey Project Execution');
 
   const routeProjectSlug = currentPath.startsWith('/projects/')
     ? currentPath.replace('/projects/', '').replace(/\/+$/, '')
@@ -170,6 +207,8 @@ export function App() {
     }
   }, [currentPath]);
 
+  const [returnPath, setReturnPath] = useState<string>('/portfolio');
+
   const navigateTo = (path: string, preserveScroll = false) => {
     window.history.pushState({}, '', path);
     setCurrentPath(path);
@@ -179,6 +218,9 @@ export function App() {
   };
 
   const handleOpenProject = (project: Project) => {
+    if (!currentPath.startsWith('/projects/')) {
+      setReturnPath(currentPath);
+    }
     if (window.location.pathname !== `/projects/${project.slug}`) {
       navigateTo(`/projects/${project.slug}`, true);
     }
@@ -186,7 +228,7 @@ export function App() {
 
   const handleCloseProject = () => {
     if (window.location.pathname.startsWith('/projects/')) {
-      navigateTo(currentPath.startsWith('/portfolio') ? '/portfolio' : '/', true);
+      navigateTo(returnPath || '/portfolio', true);
     }
   };
 
@@ -304,6 +346,9 @@ export function App() {
           onOpenEnquiry={handleOpenEnquiry}
           onNavigate={navigateTo}
           settings={siteSettings}
+          projects={liveProjects}
+          isLoading={!projectsLoaded}
+          loadError={projectsError}
         />
       );
     }

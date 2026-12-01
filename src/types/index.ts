@@ -25,6 +25,8 @@ export interface Project {
   featured: boolean;
   is_published?: boolean;
   display_order?: number;
+  isArchivalRecord?: boolean;
+  missingInformationNote?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -129,6 +131,7 @@ export interface PackageTier {
   priceLabel: string;
   showPrice: boolean;
   statusNote?: string;
+  scopeNote?: string;
   highlighted?: boolean;
   is_published: boolean;
   display_order?: number;

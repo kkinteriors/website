@@ -176,14 +176,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </div>
 
-        {/* 4 Practice Pillars */}
-        <div className="mb-16">
+        {/* Practice Pillars */}
+        <section className="team-pillars mb-16" aria-labelledby="team-work-title">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-[#E8DFD1]">
             <div>
               <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#72563F] font-semibold block mb-1.5">
                 Core Capabilities
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]">
+              <h2
+                id="team-work-title"
+                className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]"
+              >
                 How Our Team Works
               </h2>
             </div>
@@ -196,9 +199,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {practicePillars.map((item) => (
               <div
                 key={item.number}
-                className="bg-white border border-[#E8DFD1] p-7 rounded-xs space-y-3"
+                className="team-pillar-card bg-white border border-[#E8DFD1] p-7 rounded-xs space-y-3"
               >
-                <div className="flex items-center justify-between pb-2.5 border-b border-[#E8DFD1]">
+                <div className="team-pillar-card__meta flex items-center justify-between pb-2.5 border-b border-[#E8DFD1]">
                   <span className="font-mono text-xl font-light text-[#72563F]">
                     {item.number}
                   </span>
@@ -215,7 +218,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Verified Team Disciplines Strip */}
         <div className="mb-16 p-7 sm:p-10 bg-white border border-[#E8DFD1] rounded-xs">

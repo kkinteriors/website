@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={(e) => handleLinkClick(e, '/portfolio')}
                   className="hover:text-[#F5F1E9] transition-colors"
                 >
-                  Circular Museum Gallery
+                  Studio Atlas &amp; Portfolio
                 </a>
               </li>
               <li>
@@ -255,7 +255,7 @@ export const Footer: React.FC<FooterProps> = ({
               )}
             </div>
 
-            {/* Replay 3D Door Experience */}
+            {/* Replay the opening film */}
             <div className="pt-2">
               <button
                 type="button"
@@ -263,7 +263,7 @@ export const Footer: React.FC<FooterProps> = ({
                 className="inline-flex items-center space-x-2 text-xs tracking-wider uppercase font-sans px-4 py-2 border border-[#F5F1E9]/20 text-[#E8DFD1] hover:bg-[#F5F1E9] hover:text-[#29231F] transition-all rounded-xs"
               >
                 <Compass className="w-3.5 h-3.5" />
-                <span>Re-enter Studio Portal</span>
+                <span>Replay opening film</span>
               </button>
             </div>
           </div>

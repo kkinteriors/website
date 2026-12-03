@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { InteractiveDoor } from './components/InteractiveDoor';
+import { CinematicIntro } from './components/CinematicIntro';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
+import { ScrollRevealRoot } from './components/ScrollRevealRoot';
 import { LegalPage } from './components/LegalPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProjectDetailsModal } from './components/ProjectDetailsModal';
@@ -384,12 +385,9 @@ export function App() {
   // =========================================================================
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#26201C] font-sans relative selection:bg-[#26201C] selection:text-[#FAF8F5]">
-      {/* 
-        Signature Experience: 3D Interactive Architectural Doorway
-        Mounted on initial entry to root '/'
-      */}
+      {/* Opening film, mounted on the first visit to the root route */}
       {entrancePhase !== 'entered' && currentPath === '/' && (
-        <InteractiveDoor
+        <CinematicIntro
           onStartOpening={handleStartOpening}
           onEnterComplete={handleDoorEnterComplete}
         />
@@ -407,7 +405,7 @@ export function App() {
         />
 
         {/* Dynamic Page Content */}
-        {renderCurrentPage()}
+        <ScrollRevealRoot key={currentPath}>{renderCurrentPage()}</ScrollRevealRoot>
 
         {/* Minimal Editorial Footer */}
         <Footer

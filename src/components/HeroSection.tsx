@@ -1,11 +1,10 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
   onDiscussSpace: () => void;
   entrancePhase?: 'idle' | 'opening' | 'entered';
-  onSelectCategory?: (cat: string) => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -13,113 +12,94 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onDiscussSpace,
   entrancePhase = 'entered',
 }) => {
-  const isEntered = entrancePhase === 'entered';
-  const isOpening = entrancePhase === 'opening';
-  const isAnimated = isEntered || isOpening;
+  const isAnimated = entrancePhase !== 'idle';
 
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-20px)] w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-6 sm:px-12 lg:px-20 xl:px-24 bg-[#F5F1E9] text-[#29231F] overflow-hidden"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-[#211C18] px-6 pb-7 pt-28 text-[#F5F1E9] sm:px-12 sm:pb-10 sm:pt-32 lg:px-20 xl:px-24"
     >
-      {/* Background Subtle Plaster Grain */}
-      <div className="absolute inset-0 bg-plaster opacity-60 pointer-events-none" />
+      <img
+        src="/assets/kk-opening-end.jpg?v=2"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,20,16,0.78)_0%,rgba(24,20,16,0.44)_55%,rgba(24,20,16,0.16)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(24,20,16,0.72)_0%,transparent_38%,rgba(24,20,16,0.36)_100%)]" />
 
-      {/* Top Editorial Credential Bar */}
       <div
-        className={`relative z-10 w-full flex flex-wrap items-center justify-between gap-y-2 pb-4 border-b border-[#E8DFD1] transition-opacity duration-500 ${
-          isAnimated ? 'opacity-100' : 'opacity-0'
+        className={`relative z-10 flex w-full flex-wrap items-center justify-between gap-y-2 border-b border-white/30 pb-4 transition-all duration-700 ${
+          isAnimated ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
         }`}
       >
-        <div className="flex items-center space-x-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-sans text-[#72563F] font-medium">
-          <span className="w-2 h-2 rounded-full bg-[#A68B62]" />
-          <span>KK Interior Design Studio &bull; Koyal Garud &amp; Kunal Garud</span>
+        <div className="flex items-center gap-2.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-white/90 sm:text-[12px] sm:leading-5">
+          <span className="h-2 w-2 rounded-full bg-[#D9BA8A]" />
+          <span>KK Interior Design Studio · Koyal Garud &amp; Kunal Garud</span>
         </div>
-        <div className="text-[11px] font-sans tracking-[0.16em] uppercase text-[#29231F]/70 font-mono">
-          10+ Years Practice &bull; 100+ Completed Projects
+        <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/75 sm:text-[11px]">
+          10+ years practice · 100+ completed projects
         </div>
       </div>
 
-      {/* Main Architectural Hero Grid */}
-      <div className="relative z-10 w-full my-auto py-8 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          {/* Left Column: Studio Statement & Actions */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center space-x-2.5 text-xs uppercase tracking-[0.22em] font-sans text-[#72563F] font-semibold">
-              <span className="w-8 h-px bg-[#72563F]" />
-              <span>Residential &amp; Commercial Architecture</span>
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#29231F] leading-[1.09] tracking-tight">
-              Thoughtful spaces for living and working. Built with precision and natural warmth.
-            </h1>
-
-            <p className="font-sans text-sm sm:text-base text-[#29231F]/80 font-light leading-relaxed max-w-2xl">
-              Based in Nashik District, KK Interior Design Studio brings together interior designers, 3D visualizers, contractors, project managers, and site supervisors to design, furnish, and execute residential and commercial interiors across Maharashtra.
-            </p>
-
-            {/* Primary CTAs positioned comfortably above fold */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={onExploreWork}
-                className="group inline-flex items-center justify-center space-x-2.5 px-6 xl:px-7 py-3.5 bg-[#72563F] text-[#F5F1E9] text-xs tracking-[0.14em] uppercase font-sans font-semibold hover:bg-[#29231F] transition-colors rounded-xs whitespace-nowrap"
-              >
-                <span>Explore 3D Museum Portfolio</span>
-                <ArrowRight className="w-4 h-4 text-[#E8DFD1] shrink-0 group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onDiscussSpace}
-                className="group inline-flex items-center justify-center space-x-2.5 px-6 xl:px-7 py-3.5 border border-[#72563F]/50 hover:border-[#29231F] bg-white/80 hover:bg-white text-[#29231F] text-xs tracking-[0.14em] uppercase font-sans font-medium transition-colors rounded-xs whitespace-nowrap"
-              >
-                <span>Book Studio Consultation</span>
-                <ArrowUpRight className="w-4 h-4 text-[#72563F] shrink-0" />
-              </button>
-            </div>
+      <div
+        className={`relative z-10 my-auto w-full max-w-5xl py-14 transition-all duration-1000 ${
+          isAnimated ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+        }`}
+      >
+        <div className="translate-y-2 lg:-translate-y-6">
+          <div className="mb-5 inline-flex items-center gap-2.5 text-[12px] leading-5 font-sans font-semibold uppercase tracking-[0.22em] text-[#E8D0A7]">
+            <span className="h-px w-8 bg-[#E8D0A7]" />
+            Residential &amp; commercial interiors
           </div>
+          <h1 className="max-w-4xl font-serif text-5xl font-light leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-8xl">
+            Spaces made
+            <br />
+            <span className="italic text-[#E8D0A7]">to feel like home.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-[14px] font-sans font-light leading-relaxed text-white/85 sm:text-[16px]">
+            Thoughtfully planned interiors, crafted with natural warmth and built around the way
+            you live, work, and gather.
+          </p>
 
-          {/* Right Column: Authentic Executed Interior Photograph */}
-          <div className="lg:col-span-5">
-            <div className="bg-white border border-[#29231F]/80 p-3 rounded-[2px] shadow-md">
-              <div className="bg-[#FAF8F5] p-2 border border-[#E8DFD1]">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#ECE6DA]">
-                  <img
-                    src="/assets/projects/lw-salon-12-reception-and-logo.jpg"
-                    alt="Lookwell Salon reception interior executed by KK Interior Design Studio in Kalyan"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
-              <div className="pt-3 px-1 flex items-center justify-between text-xs">
-                <div>
-                  <p className="font-serif text-sm text-[#29231F] font-medium">
-                    Lookwell Salon — Kalyan
-                  </p>
-                  <p className="text-[11px] font-sans text-[#72563F]">
-                    Kalyan, Thane &bull; Commercial Execution
-                  </p>
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#A68B62]">
-                  Official Commission
-                </span>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={onExploreWork}
+              className="group inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#F5F1E9] px-6 text-[12px] leading-5 font-sans font-semibold uppercase tracking-[0.14em] text-[#29231F] transition-colors hover:bg-white"
+            >
+              Explore projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
+            <button
+              type="button"
+              onClick={onDiscussSpace}
+              className="group inline-flex min-h-12 items-center justify-center gap-2.5 border border-white/55 bg-black/10 px-6 text-[12px] leading-5 font-sans font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/15"
+            >
+              Book a consultation
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Hero Bottom Address Strip */}
-      <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E8DFD1] text-xs text-[#29231F]/75 font-sans">
+      <div className="relative z-10 flex w-full flex-wrap items-end justify-between gap-5 border-t border-white/30 pt-4 text-[12px] leading-5 font-sans text-white/80">
         <div>
-          <span className="text-[10px] uppercase text-[#72563F] font-semibold tracking-wider mr-2">
-            Studio Office:
+          <span className="mr-2 text-[10px] font-semibold uppercase tracking-wider text-[#E8D0A7]">
+            Studio:
           </span>
-          <span>15, 2nd Floor, SK Open Mall, Near BYK Signal, College Road, Nashik</span>
+          <span>Nashik · Kalyan · Thane · Mumbai</span>
         </div>
-        <span className="font-mono text-[11px] text-[#72563F]">
-          13 Profile Commissions &bull; 5 Residential &amp; 8 Commercial
+        <button
+          type="button"
+          onClick={onExploreWork}
+          className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-[#E8D0A7]"
+        >
+          Scroll to selected projects
+          <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
+        </button>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+          13 profile commissions · Maharashtra
         </span>
       </div>
     </section>

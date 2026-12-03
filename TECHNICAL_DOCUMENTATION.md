@@ -7,7 +7,7 @@
 - **Styling:** Tailwind CSS (`^3.4`) with editorial typography (`Cormorant Garamond`, `Manrope`, `JetBrains Mono`)
 - **Icons:** `lucide-react` + inline vector brand icons (`src/components/SocialIcons.tsx`)
 - **Routing Strategy:** History API SPA routing (`window.location.pathname` + `popstate`) supporting:
-  - `/` — Public site with preserved 3D wooden double-door entrance (`InteractiveDoor.tsx`)
+  - `/` — Public site with cinematic video opening and final-frame hero (`CinematicIntro.tsx`, `HeroSection.tsx`)
   - `/projects/:slug` — Direct shareable project monograph route with dynamic SEO metadata
   - `/privacy-policy` & `/terms-and-conditions` — Legal pages
   - `/admin` — Protected Studio Administration Dashboard (`noindex, nofollow`)
@@ -19,7 +19,7 @@
 
 ```text
 ├── public/
-│   ├── assets/             # Entrance double-door assets (.webp)
+│   ├── assets/             # Portfolio images, opening film, and final-frame hero image
 │   ├── robots.txt          # Allow /, Disallow /admin, Sitemap https://kkinterior.co/sitemap.xml
 │   └── sitemap.xml         # Canonical URLs on https://kkinterior.co
 ├── src/
@@ -37,16 +37,19 @@
 │   │   └── AdminVideos.tsx       # Transition reels & walkthrough videos CRUD
 │   ├── components/
 │   │   ├── ContactSection.tsx    # Anti-spam enquiry form (honeypot, dwell check, cooldown)
-│   │   ├── FeaturedProjects.tsx  # Editorial portfolio showcase + category filters
+│   │   ├── CinematicIntro.tsx    # Opening film, sound toggle, skip, and reduced-motion behavior
+│   │   ├── FeaturedProjects.tsx  # Interactive project atlas
 │   │   ├── Footer.tsx            # Studio coordinates, dynamic social links, legal routes
-│   │   ├── HeroSection.tsx       # Hero spread coordinated with 3D door reveal
-│   │   ├── InteractiveDoor.tsx   # Preserved monumental 3D walnut double-door entrance
+│   │   ├── HeroSection.tsx       # Landing hero using the opening film's final frame
+│   │   ├── HomeFeaturedProjects.tsx # Featured commissions immediately below the hero
 │   │   ├── LegalPage.tsx         # Privacy Policy & Terms view
 │   │   ├── MaterialsSection.tsx  # Dynamic What We Use material tray + specimen dossier
 │   │   ├── Navigation.tsx        # Sticky top nav & mobile drawer (About Studio..Contact)
 │   │   ├── PackagesSection.tsx   # 3-column Silver/Gold/Platinum comparison section
 │   │   ├── ProcessSection.tsx    # 5-stage architectural workflow
+│   │   ├── ProjectAtlas.tsx      # Searchable map-style project explorer and filters
 │   │   ├── ProjectDetailsModal.tsx # Before/After, key features, lightbox, video, reviews
+│   │   ├── ScrollRevealRoot.tsx  # Viewport-triggered section reveals
 │   │   ├── ServicesSection.tsx   # Disciplines showcase + startingPrice support
 │   │   ├── SocialIcons.tsx       # Vector SVG brand icons & URL collector
 │   │   ├── StudioStory.tsx       # Dynamic About Studio, Approach, Why Choose Us & Socials

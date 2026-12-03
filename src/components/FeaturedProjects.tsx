@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Project } from '../types';
-import { ThreeCircularGalleryPrototype } from './ThreeCircularGalleryPrototype';
+import { ProjectAtlas } from './ProjectAtlas';
 
 interface FeaturedProjectsProps {
   onOpenProject: (project: Project) => void;
@@ -9,12 +9,9 @@ interface FeaturedProjectsProps {
 
 export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ onOpenProject, projects }) => {
   return (
-    <ThreeCircularGalleryPrototype
+    <ProjectAtlas
       onOpenProject={onOpenProject}
-      projects={projects}
-      title="Circular Museum Rotunda • Selected Works"
-      subtitle="Walk our curated architectural gallery promenade inspired by world-class museum pavilions. Real interior commissions displayed along the curving 3D walls."
-      sectionNumber="03"
+      projects={projects ?? []}
     />
   );
 };

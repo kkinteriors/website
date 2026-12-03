@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroSection } from '../components/HeroSection';
+import { HomeFeaturedProjects } from '../components/HomeFeaturedProjects';
 import type { Project, SiteSettings } from '../types';
 import {
   ArrowUpRight,
@@ -7,9 +8,7 @@ import {
   Layers,
   Hammer,
   MapPin,
-  Maximize2,
   ArrowRight,
-  Eye,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -101,15 +100,18 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="relative bg-[#F5F1E9] text-[#29231F] min-h-screen">
       {/* 1. EDITORIAL HERO SECTION */}
       <HeroSection
-        onExploreWork={() => {
-          if (onNavigate) onNavigate('/portfolio');
-          else onExploreWork();
-        }}
+        onExploreWork={onExploreWork}
         onDiscussSpace={() => onOpenEnquiry('Studio Consultation')}
         entrancePhase={entrancePhase}
       />
 
-      {/* 2. STUDIO IDENTITY INTRODUCTION */}
+      <HomeFeaturedProjects
+        projects={signatureHighlights}
+        onOpenProject={onOpenProject}
+        onNavigate={onNavigate}
+      />
+
+      {/* 3. STUDIO IDENTITY INTRODUCTION */}
       <section className="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 xl:px-24 border-t border-[#E8DFD1] bg-[#FAF8F5]">
         <div className="w-full">
           <div className="flex items-center space-x-2.5 text-xs tracking-[0.22em] uppercase font-sans text-[#72563F] mb-6 font-semibold">
@@ -174,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 3. OFFICIAL SERVICE PATHWAYS */}
+      {/* 4. OFFICIAL SERVICE PATHWAYS */}
       <section className="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 xl:px-24 border-t border-[#E8DFD1] bg-[#F5F1E9]">
         <div className="w-full">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-[#E8DFD1] gap-4">
@@ -239,106 +241,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. CURATED PORTFOLIO HIGHLIGHTS (Strictly 3 Representative Commissions + 3D Gallery Entry) */}
-      <section className="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 xl:px-24 border-t border-[#E8DFD1] bg-[#FAF8F5]">
-        <div className="w-full">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-[#E8DFD1] gap-4">
-            <div>
-              <div className="flex items-center space-x-2 text-xs tracking-[0.2em] uppercase font-sans text-[#72563F] font-semibold mb-2">
-                <span className="w-5 h-px bg-[#72563F]" />
-                <span>Selected Commissions</span>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#29231F]">
-                Featured Works
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('/portfolio')}
-              className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider font-sans text-[#72563F] hover:text-[#29231F] font-semibold group self-start sm:self-end"
-            >
-              <span>View All 13 Profile Works</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-            {signatureHighlights.map((proj, idx) => (
-              <div
-                key={proj.id}
-                onClick={() => onOpenProject(proj)}
-                className="bg-white border border-[#29231F]/80 p-3 rounded-[2px] hover:border-[#72563F] transition-colors cursor-pointer group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="bg-[#FAF8F5] p-2.5 border border-[#E8DFD1]">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#ECE6DA]">
-                      <img
-                        src={proj.heroImage}
-                        alt={proj.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="px-2 pt-4 pb-2 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#72563F]">
-                      <span>0{idx + 1}</span>
-                      <span className="uppercase">{proj.category}</span>
-                    </div>
-
-                    <h3 className="font-serif text-xl text-[#29231F] group-hover:text-[#72563F] transition-colors leading-snug">
-                      {proj.title}
-                    </h3>
-
-                    <p className="text-xs text-[#72563F] font-sans font-medium flex items-center space-x-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#A68B62] shrink-0" />
-                      <span className="truncate">{proj.location}</span>
-                    </p>
-
-                    <p className="text-xs text-[#29231F]/70 font-sans line-clamp-2 leading-relaxed">
-                      {proj.tagline || proj.shortOverview}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-2 pt-3 mt-2 border-t border-[#E8DFD1] flex items-center justify-between text-xs font-sans text-[#72563F] font-semibold">
-                  <span className="flex items-center space-x-1.5">
-                    <Eye className="w-3.5 h-3.5 text-[#A68B62]" />
-                    <span>Inspect Project Dossier</span>
-                  </span>
-                  <Maximize2 className="w-3.5 h-3.5 text-[#A68B62]" />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* 3D Virtual Museum Invitation */}
-          <div className="bg-[#29231F] text-[#F5F1E9] p-8 sm:p-12 rounded-xs border border-[#A68B62]/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-[11px] uppercase tracking-[0.22em] font-sans text-[#A68B62] font-semibold block">
-                Interactive 3D Architectural Exhibition
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light text-white leading-tight">
-                Walk Inside Our Virtual Circular Museum Rotunda
-              </h3>
-              <p className="text-xs sm:text-sm text-[#E8DFD1]/85 font-sans font-light leading-relaxed">
-                Explore our complete 13-commission archive (5 residential and 8 commercial) presented inside a real-time curved gallery corridor.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('/portfolio')}
-              className="px-7 py-3.5 bg-[#72563F] hover:bg-[#F5F1E9] text-[#F5F1E9] hover:text-[#29231F] text-xs uppercase tracking-widest font-sans font-semibold transition-colors rounded-xs shrink-0 flex items-center justify-center space-x-2"
-            >
-              <span>Enter 3D Portfolio</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import type { Project, SiteSettings } from '../types';
-import { ThreeCircularGalleryPrototype } from '../components/ThreeCircularGalleryPrototype';
+import { ProjectAtlas } from '../components/ProjectAtlas';
 import {
   ArrowUpRight,
   MapPin,
@@ -65,25 +65,13 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         </div>
       )}
 
-      {isLoading && allProjects.length === 0 ? (
-        <section className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 py-24 text-center">
-          <p className="font-serif text-xl text-[#29231F]/80">
-            Loading live portfolio commissions from KK Interiors archive...
-          </p>
-        </section>
-      ) : (
-        <>
-          {/* 1. IMMERSIVE 3D CURVED ARCHITECTURAL EXHIBITION */}
-          <ThreeCircularGalleryPrototype
-            projects={allProjects}
-            onOpenProject={onOpenProject}
-            title="Circular Museum Rotunda Exhibition"
-            subtitle="Curved museum promenade displaying authentic residential and commercial spaces on sculpted gallery walls."
-            sectionNumber="01"
-            totalPortfolioCount={allProjects.length}
-          />
-        </>
-      )}
+      <div className="relative z-10">
+        <ProjectAtlas
+          projects={allProjects}
+          onOpenProject={onOpenProject}
+          isLoading={isLoading}
+        />
+      </div>
 
       {/* 2. COMPLETE 13-COMMISSION ARCHITECTURAL ARCHIVE */}
       <section id="full-archive" className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 mt-16 sm:mt-24">

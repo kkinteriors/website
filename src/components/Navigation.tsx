@@ -68,12 +68,13 @@ export const Navigation: React.FC<NavigationProps> = ({
     if (path === '/') return currentPath === '/';
     return currentPath === path;
   };
+  const isHeaderVisible = isVisible && (currentPath !== '/' || isScrolled);
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          !isVisible ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+          !isHeaderVisible ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         } ${
           isScrolled
             ? 'bg-[#F5F1E9]/95 backdrop-blur-md py-3.5 border-b border-[#E8DFD1] text-[#29231F] shadow-[0_4px_24px_rgba(41,35,31,0.05)]'
@@ -143,15 +144,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               <span className="font-medium tracking-wide">+91 97655 28013</span>
             </a>
 
-            {/* Replay Entrance Door Experience */}
+            {/* Replay the opening film */}
             <button
               type="button"
               onClick={onReplayDoor}
-              title="Experience 3D Architectural Entrance"
+              title="Replay the studio opening film"
               className="flex items-center space-x-1.5 text-[11px] tracking-wider uppercase font-sans py-2 px-3 text-[#29231F]/80 hover:text-[#29231F] border border-[#E8DFD1] hover:border-[#72563F] bg-white/60 hover:bg-white transition-all rounded-xs whitespace-nowrap"
             >
               <Compass className="w-3.5 h-3.5 text-[#72563F] shrink-0" />
-              <span>Doorway</span>
+              <span>Replay film</span>
             </button>
 
             {/* Book Consultation Primary Action */}

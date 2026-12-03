@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .font-light:not(.font-serif):not(.font-mono):not(h1):not(h2):not(h3):not(h4),
+  .font-normal:not(.font-serif):not(.font-mono):not(h1):not(h2):not(h3):not(h4) {
+    font-weight: 500;
+  }
+}
+
 @layer base {
   :root {
     --color-ivory: #F5F1E9;
@@ -29,6 +36,7 @@
     margin: 0;
     padding: 0;
     font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
     background-color: #F5F1E9;
     color: #29231F;
     overflow-x: hidden;
@@ -128,4 +136,293 @@
 
 .animate-light-wash {
   animation: lightWash 6s ease-in-out infinite;
+}
+
+.cinematic-intro__shade {
+  background:
+    linear-gradient(90deg, rgba(20, 17, 14, 0.78) 0%, rgba(20, 17, 14, 0.28) 54%, rgba(20, 17, 14, 0.08) 100%),
+    linear-gradient(0deg, rgba(20, 17, 14, 0.74) 0%, transparent 36%, rgba(20, 17, 14, 0.28) 100%);
+}
+
+.scroll-reveal-target {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal-target.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-pillar-card {
+  --pillar-delay: 0ms;
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--pillar-delay),
+    transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--pillar-delay),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.team-pillar-card:nth-child(2) {
+  --pillar-delay: 110ms;
+}
+
+.team-pillar-card:nth-child(3) {
+  --pillar-delay: 220ms;
+}
+
+.team-pillar-card:nth-child(4) {
+  --pillar-delay: 330ms;
+}
+
+.scroll-reveal-target.is-revealed .team-pillar-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.team-pillar-card:hover {
+  border-color: #bda987;
+  box-shadow: 0 12px 30px rgba(41, 35, 31, 0.08);
+  transform: translateY(-4px);
+  transition-delay: 0ms;
+}
+
+.team-pillar-card__meta {
+  position: relative;
+}
+
+.team-pillar-card__meta::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #72563f;
+  content: '';
+  transition: width 550ms ease calc(var(--pillar-delay) + 120ms);
+}
+
+.scroll-reveal-target.is-revealed .team-pillar-card__meta::after {
+  width: 100%;
+}
+
+@keyframes package-tier-enter {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.package-tier-card {
+  --package-tier-delay: 0ms;
+  opacity: 0;
+  transform: translateY(38px) scale(0.97);
+  box-shadow: 0 6px 24px rgba(41, 35, 31, 0.06);
+  transition:
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+.package-tier-card:nth-child(2) {
+  --package-tier-delay: 160ms;
+}
+
+.package-tier-card:nth-child(3) {
+  --package-tier-delay: 320ms;
+}
+
+.scroll-reveal-target.is-revealed .package-tier-card {
+  animation: package-tier-enter 820ms cubic-bezier(0.2, 0.65, 0.3, 1)
+    var(--package-tier-delay) both;
+}
+
+.package-tier-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #72563f;
+  content: '';
+  pointer-events: none;
+  transition: width 650ms ease calc(var(--package-tier-delay) + 180ms);
+}
+
+.scroll-reveal-target.is-revealed .package-tier-card::before {
+  width: 100%;
+}
+
+.package-tier-card:hover {
+  box-shadow: 0 16px 38px rgba(41, 35, 31, 0.13);
+}
+
+.atlas-map {
+  background-color: #e7e9de;
+  background-image:
+    linear-gradient(rgba(67, 83, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 83, 64, 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.atlas-park {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(95, 125, 86, 0.1);
+  background:
+    radial-gradient(circle at 30% 40%, rgba(116, 144, 99, 0.22) 0 2px, transparent 3px),
+    radial-gradient(circle at 66% 64%, rgba(116, 144, 99, 0.2) 0 3px, transparent 4px),
+    rgba(191, 210, 171, 0.55);
+}
+
+.atlas-park--one {
+  top: 8%;
+  left: 7%;
+  width: 25%;
+  height: 22%;
+  border-radius: 48% 32% 52% 28%;
+  transform: rotate(-17deg);
+}
+
+.atlas-park--two {
+  right: 7%;
+  bottom: 8%;
+  width: 28%;
+  height: 20%;
+  border-radius: 38% 62% 34% 50%;
+  transform: rotate(12deg);
+}
+
+.atlas-road {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.atlas-road--wide {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 38;
+}
+
+.atlas-road--thin {
+  stroke: rgba(255, 255, 255, 0.68);
+  stroke-width: 15;
+}
+
+.atlas-route {
+  fill: none;
+  stroke: #b8624b;
+  stroke-dasharray: 4 11;
+  stroke-linecap: round;
+  stroke-width: 4;
+  opacity: 0.75;
+}
+
+.atlas-map-label {
+  position: absolute;
+  z-index: 1;
+  color: rgba(58, 68, 54, 0.62);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.atlas-map-label--north {
+  top: 12%;
+  left: 48%;
+}
+
+.atlas-map-label--west {
+  bottom: 18%;
+  left: 10%;
+}
+
+.atlas-map-label--east {
+  top: 42%;
+  right: 5%;
+}
+
+.atlas-map-caption {
+  position: absolute;
+  right: 14px;
+  bottom: 17px;
+  color: rgba(58, 68, 54, 0.65);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.atlas-marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  background: #b8624b;
+  color: white;
+  box-shadow: 0 3px 12px rgba(32, 35, 31, 0.22);
+  transition:
+    width 200ms ease,
+    height 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.atlas-marker span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.atlas-marker:hover,
+.atlas-marker--active {
+  width: 42px;
+  height: 42px;
+  background: #20231f;
+  box-shadow: 0 0 0 6px rgba(184, 98, 75, 0.2), 0 5px 16px rgba(32, 35, 31, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-target {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .atlas-marker {
+    transition: none;
+  }
+
+  .team-pillar-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .team-pillar-card__meta::after {
+    width: 100%;
+    transition: none;
+  }
+
+  .package-tier-card {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .package-tier-card::before {
+    width: 100%;
+    transition: none;
+  }
 }
